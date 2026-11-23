@@ -60,7 +60,7 @@ public class ClienteDAO extends DAO<Cliente> {
             ResultSet rs = stmt.executeQuery();
             return mapearLista(rs);
         } catch (SQLException e) {
-            throw new RuntimeException("NAO FOI POSSIVEL BUSCAR CLIENTES PELO CPF", e);
+            throw new RuntimeException("Não foi possível buscar clientes pelo CPF", e);
         }
     }
 }

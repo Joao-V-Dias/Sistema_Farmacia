@@ -48,7 +48,7 @@ public abstract class DAO<T extends Entidade> {
             stmt.close();
             return entidade;
         } catch (SQLException e) {
-            throw new RuntimeException("NAO FOI POSSIVEL SALVAR OS DADOS", e);
+            throw new RuntimeException("Não foi possível salvar os dados", e);
         }
     }
     
@@ -61,7 +61,7 @@ public abstract class DAO<T extends Entidade> {
             stmt.close();
             return entidade;
         } catch (SQLException e) {
-            throw new RuntimeException("NAO FOI POSSIVEL EDITAR OS DADOS", e);
+            throw new RuntimeException("Não foi possível editar os dados", e);
         }
     }
     
@@ -72,7 +72,7 @@ public abstract class DAO<T extends Entidade> {
             stmt.executeUpdate();
             stmt.close();
         } catch (SQLException e) {
-            throw new RuntimeException("NAO FOI POSSIVEL DELETAR OS DADOS", e);
+            throw new RuntimeException("Não foi possível excluir os dados", e);
         }
     }
     
@@ -82,7 +82,7 @@ public abstract class DAO<T extends Entidade> {
             ResultSet rs = stmt.executeQuery();
             return mapearLista(rs);
         } catch (SQLException e) {
-            throw new RuntimeException("NAO FOI POSSIVEL BUSCAR OS DADOS", e);
+            throw new RuntimeException("Não foi possível buscar os dados", e);
         }
     }
     

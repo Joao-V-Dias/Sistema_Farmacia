@@ -2,7 +2,6 @@ C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\ClienteController.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\CompraController.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\Controller.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\ControllerFactory.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\FinanceiroController.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\InsumoController.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\ItensReceitaController.java
@@ -10,7 +9,6 @@ C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\PedidoController.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\ReceitaController.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\SolicitacaoController.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\Subject.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\UsuarioController.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\dao\ClienteDAO.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\dao\CompraDAO.java
@@ -32,6 +30,14 @@ C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\model\Receita.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\model\Solicitacao.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\model\Usuario.java
+C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\AuditoriaStrategy.java
+C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\ConfirmarRecebimento.java
+C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\ControllerFactory.java
+C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\LiberarEntrega.java
+C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\MarcarDivergente.java
+C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\Observer.java
+C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\ReprovarManipulacao.java
+C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\Subject.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\SistemaFarmacia.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\util\Conexao.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\util\Hash.java
@@ -45,9 +51,10 @@ C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\Index.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\InsumoListaPanel.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\InsumoView.java
+C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\Janela.java
+C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\ListaPanel.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\LoginView.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\ManipulacaoPanel.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\observer\Observer.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\PedidoListaPanel.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\PedidoReceitasView.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\PedidoView.java

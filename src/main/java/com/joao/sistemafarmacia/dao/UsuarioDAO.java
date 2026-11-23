@@ -55,7 +55,7 @@ public class UsuarioDAO extends DAO<Usuario> {
         try {
             usuario.setEmail(rs.getString("email"));
         } catch (AddressException e) {
-            throw new RuntimeException("USUARIO COM EMAIL INVALIDO NO BANCO DE DADOS", e);
+            throw new RuntimeException("Usuário com email inválido no banco de dados", e);
         }
         return usuario;
     }
@@ -67,7 +67,7 @@ public class UsuarioDAO extends DAO<Usuario> {
             ResultSet rs = stmt.executeQuery();
             return rs.next() ? mapear(rs) : null;
         } catch (SQLException e) {
-            throw new RuntimeException("NAO FOI POSSIVEL BUSCAR O USUARIO PELO EMAIL", e);
+            throw new RuntimeException("Não foi possível buscar o usuário pelo email", e);
         }
     }
 
@@ -78,7 +78,7 @@ public class UsuarioDAO extends DAO<Usuario> {
             ResultSet rs = stmt.executeQuery();
             return mapearLista(rs);
         } catch (SQLException e) {
-            throw new RuntimeException("NAO FOI POSSIVEL BUSCAR USUARIOS PELO NOME", e);
+            throw new RuntimeException("Não foi possível buscar usuários pelo nome", e);
         }
     }
 

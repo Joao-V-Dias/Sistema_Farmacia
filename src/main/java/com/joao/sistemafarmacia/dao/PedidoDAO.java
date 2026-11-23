@@ -71,7 +71,7 @@ public class PedidoDAO extends DAO<Pedido> {
             ResultSet rs = stmt.executeQuery();
             return mapearLista(rs);
         } catch (SQLException e) {
-            throw new RuntimeException("NAO FOI POSSIVEL BUSCAR PEDIDOS PELO STATUS", e);
+            throw new RuntimeException("Não foi possível buscar pedidos pelo status", e);
         }
     }
 
@@ -84,7 +84,7 @@ public class PedidoDAO extends DAO<Pedido> {
             ResultSet rs = stmt.executeQuery();
             return mapearLista(rs);
         } catch (SQLException e) {
-            throw new RuntimeException("NAO FOI POSSIVEL BUSCAR PEDIDOS PELO CPF", e);
+            throw new RuntimeException("Não foi possível buscar pedidos pelo CPF", e);
         }
     }
 }

@@ -8,7 +8,6 @@ import com.joao.sistemafarmacia.util.Hash;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.List;
-import javax.mail.internet.AddressException;
 
 public class UsuarioController implements Controller, Subject {
 
@@ -28,7 +27,11 @@ public class UsuarioController implements Controller, Subject {
     }
 
     public Usuario editar(Usuario usuario) throws NoSuchAlgorithmException {
-        usuario.setSenha(Hash.gerarHash(usuario.getSenha()));
+        if (usuario.getSenha() == null) {
+            usuario.setSenha(usuarioDAO.buscarPorEmail(usuario.getEmail()).getSenha());
+        } else {
+            usuario.setSenha(Hash.gerarHash(usuario.getSenha()));
+        }
         usuario = usuarioDAO.editar(usuario);
         notificarObservadores();
         return usuario;
@@ -51,10 +54,6 @@ public class UsuarioController implements Controller, Subject {
         Usuario usuarioEncontrado = usuarioDAO.buscarPorEmail(usuario.getEmail());
         return usuarioEncontrado != null
                 && Hash.validarSenha(usuario.getSenha(), usuarioEncontrado.getSenha());
-    }
-
-    public Usuario criaPrimeiroUsuario() throws AddressException, NoSuchAlgorithmException {
-        return new Usuario("adm@gmail.com", "123Mudar", "Joao", "12345678910", "34999999999", null, "ADMINISTRADOR");
     }
 
     @Override

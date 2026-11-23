@@ -64,7 +64,7 @@ public class ReceitaDAO extends DAO<Receita> {
             ResultSet rs = stmt.executeQuery();
             return mapearLista(rs);
         } catch (SQLException e) {
-            throw new RuntimeException("NAO FOI POSSIVEL BUSCAR RECEITAS PELO NOME DO MEDICO", e);
+            throw new RuntimeException("Não foi possível buscar receitas pelo nome do médico", e);
         }
     }
 
@@ -75,7 +75,7 @@ public class ReceitaDAO extends DAO<Receita> {
             ResultSet rs = stmt.executeQuery();
             return mapearLista(rs);
         } catch (SQLException e) {
-            throw new RuntimeException("NAO FOI POSSIVEL BUSCAR AS RECEITAS DO PEDIDO", e);
+            throw new RuntimeException("Não foi possível buscar as receitas do pedido", e);
         }
     }
 }

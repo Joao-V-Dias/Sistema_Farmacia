@@ -405,7 +405,7 @@ public class PedidoView extends Janela {
             tabReceitas.setRowSelectionInterval(indice, indice);
             receitaSelecionada.getInsumos().forEach(item -> tabelaItens.addRow(new Object[]{
                 item.getInsumo().getId(), item.getInsumo().getNome(), item.getInsumo().getValor(),
-                item.getQuantidade(), item.getInsumo().getValor() * item.getQuantidade()
+                item.getQuantidade(), receitaController.calcularValor(item)
             }));
         }
 

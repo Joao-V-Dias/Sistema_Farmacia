@@ -124,7 +124,7 @@ public class PedidoReceitasView extends Janela {
         for (ItensReceita item : receitas.get(tabReceita.convertRowIndexToModel(linha)).getInsumos()) {
             tabelaInsumos.addRow(new Object[]{
                 item.getInsumo().getId(), item.getInsumo().getNome(), item.getInsumo().getValor(),
-                item.getQuantidade(), item.getInsumo().getValor() * item.getQuantidade()
+                item.getQuantidade(), receitaController.calcularValor(item)
             });
         }
     }//GEN-LAST:event_tabReceitaMousePressed

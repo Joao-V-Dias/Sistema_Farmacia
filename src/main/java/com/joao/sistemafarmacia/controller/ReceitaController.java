@@ -18,20 +18,14 @@ public class ReceitaController implements Controller {
 
     public Receita salvar(Receita receita) {
         receita = receitaDAO.salvar(receita);
-        for (ItensReceita item : receita.getInsumos()) {
-            item.setReceita(receita);
-            itensReceitaController.salvar(item);
-        }
+        salvarItens(receita);
         return receita;
     }
 
     public Receita editar(Receita receita) {
         receita = receitaDAO.editar(receita);
         itensReceitaController.deletarPorReceita(receita.getId());
-        for (ItensReceita item : receita.getInsumos()) {
-            item.setReceita(receita);
-            itensReceitaController.salvar(item);
-        }
+        salvarItens(receita);
         return receita;
     }
 
@@ -55,9 +49,20 @@ public class ReceitaController implements Controller {
     public double calcularValor(Receita receita) {
         double valor = 0;
         for (ItensReceita item : receita.getInsumos()) {
-            valor += item.getInsumo().getValor() * item.getQuantidade();
+            valor += calcularValor(item);
         }
         return valor;
+    }
+
+    public double calcularValor(ItensReceita item) {
+        return item.getInsumo().getValor() * item.getQuantidade();
+    }
+
+    private void salvarItens(Receita receita) {
+        for (ItensReceita item : receita.getInsumos()) {
+            item.setReceita(receita);
+            itensReceitaController.salvar(item);
+        }
     }
 
     private List<Receita> carregarItens(List<Receita> receitas) {

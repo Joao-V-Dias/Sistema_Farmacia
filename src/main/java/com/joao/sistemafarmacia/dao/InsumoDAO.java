@@ -53,7 +53,19 @@ public class InsumoDAO extends DAO<Insumo> {
             stmt.executeUpdate();
             stmt.close();
         } catch (SQLException e) {
-            throw new RuntimeException("NAO FOI POSSIVEL DAR BAIXA NO ESTOQUE DO INSUMO", e);
+            throw new RuntimeException("Não foi possível dar baixa no estoque do insumo", e);
+        }
+    }
+
+    public void darEntrada(Long id, double quantidade) {
+        try {
+            PreparedStatement stmt = CONN.prepareStatement("UPDATE insumo SET quantidade = quantidade + ? WHERE insumo_id=?");
+            stmt.setDouble(1, quantidade);
+            stmt.setLong(2, id);
+            stmt.executeUpdate();
+            stmt.close();
+        } catch (SQLException e) {
+            throw new RuntimeException("Não foi possível dar entrada no estoque do insumo", e);
         }
     }
 
@@ -64,7 +76,7 @@ public class InsumoDAO extends DAO<Insumo> {
             ResultSet rs = stmt.executeQuery();
             return mapearLista(rs);
         } catch (SQLException e) {
-            throw new RuntimeException("NAO FOI POSSIVEL BUSCAR INSUMOS PELO NOME", e);
+            throw new RuntimeException("Não foi possível buscar insumos pelo nome", e);
         }
     }
 
@@ -74,7 +86,7 @@ public class InsumoDAO extends DAO<Insumo> {
             ResultSet rs = stmt.executeQuery();
             return mapearLista(rs);
         } catch (SQLException e) {
-            throw new RuntimeException("NAO FOI POSSIVEL BUSCAR OS INSUMOS EM ESTOQUE MINIMO", e);
+            throw new RuntimeException("Não foi possível buscar os insumos em estoque mínimo", e);
         }
     }
 

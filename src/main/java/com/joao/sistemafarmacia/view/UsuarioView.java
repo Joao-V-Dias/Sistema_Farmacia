@@ -199,8 +199,14 @@ public class UsuarioView extends Janela {
 
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
         try {
-            Usuario usuario = mapearUsuario();
-            usuario.setId(Long.valueOf(txtId.getText()));
+            Usuario usuario;
+            if (txtSenha.getText().isEmpty()) {
+                usuario = new Usuario(Long.valueOf(txtId.getText()), txtNome.getText(), txtCPF.getText(), txtTelefone.getText(),
+                        lerData(txtDataNascimento.getText(), "Data de nascimento"), txtEmail.getText(), txtCargo.getText());
+            } else { 
+                usuario = mapearUsuario();
+                usuario.setId(Long.valueOf(txtId.getText()));
+            }
             usuarioController.editar(usuario);
             mensagem("Usuário " + usuario.getNome() + " editado com sucesso");
             this.dispose();

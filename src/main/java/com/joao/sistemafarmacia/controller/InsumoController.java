@@ -34,6 +34,11 @@ public class InsumoController implements Controller, Subject {
         notificarObservadores();
     }
 
+    public void darEntrada(Long id, double quantidade) {
+        insumoDAO.darEntrada(id, quantidade);
+        notificarObservadores();
+    }
+
     public void deletar(Long id) {
         insumoDAO.deletar(id);
         notificarObservadores();

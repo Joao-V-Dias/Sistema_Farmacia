@@ -63,7 +63,7 @@ public class ItensReceitaDAO extends DAO<ItensReceita> {
             stmt.executeUpdate();
             stmt.close();
         } catch (SQLException e) {
-            throw new RuntimeException("NAO FOI POSSIVEL DELETAR OS ITENS DA RECEITA", e);
+            throw new RuntimeException("Não foi possível excluir os itens da receita", e);
         }
     }
 
@@ -76,7 +76,7 @@ public class ItensReceitaDAO extends DAO<ItensReceita> {
             ResultSet rs = stmt.executeQuery();
             return mapearLista(rs);
         } catch (SQLException e) {
-            throw new RuntimeException("NAO FOI POSSIVEL BUSCAR OS ITENS DA RECEITA", e);
+            throw new RuntimeException("Não foi possível buscar os itens da receita", e);
         }
     }
 }
