@@ -2,7 +2,8 @@ package com.joao.sistemafarmacia.controller;
 
 import com.joao.sistemafarmacia.dao.InsumoDAO;
 import com.joao.sistemafarmacia.model.Insumo;
-import com.joao.sistemafarmacia.view.observer.Observer;
+import com.joao.sistemafarmacia.patterns.Observer;
+import com.joao.sistemafarmacia.patterns.Subject;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,7 +13,7 @@ public class InsumoController implements Controller, Subject {
     private final List<Observer> observadores;
 
     public InsumoController() {
-        this.insumoDAO = new InsumoDAO();
+        this.insumoDAO = InsumoDAO.getInstance();
         this.observadores = new ArrayList<>();
     }
 

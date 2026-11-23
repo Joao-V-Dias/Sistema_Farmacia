@@ -15,8 +15,17 @@ public class SolicitacaoDAO extends DAO<Solicitacao> {
     private static final String UPDATE = "UPDATE solicitacao SET insumo_id=?, quantidade=?, valor=?, data_solicitacao=?, status=? WHERE solicitacao_id=?";
     private static final String DELETE = "DELETE FROM solicitacao WHERE solicitacao_id=?";
 
-    public SolicitacaoDAO() {
+    private static SolicitacaoDAO instance;
+
+    private SolicitacaoDAO() {
         super(CREATE, READ, UPDATE, DELETE);
+    }
+
+    public static SolicitacaoDAO getInstance() {
+        if (instance == null) {
+            instance = new SolicitacaoDAO();
+        }
+        return instance;
     }
 
     @Override

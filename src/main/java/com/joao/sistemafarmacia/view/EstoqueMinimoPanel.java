@@ -4,11 +4,11 @@ import com.joao.sistemafarmacia.model.Insumo;
 import com.joao.sistemafarmacia.model.Solicitacao;
 import com.joao.sistemafarmacia.controller.InsumoController;
 import com.joao.sistemafarmacia.controller.SolicitacaoController;
-import com.joao.sistemafarmacia.controller.ControllerFactory;
-import com.joao.sistemafarmacia.view.observer.Observer;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
+import com.joao.sistemafarmacia.patterns.Observer;
 import java.util.List;
 import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
+import javax.swing.JTable;
 
 public class EstoqueMinimoPanel extends ListaPanel<Insumo> implements Observer {
 
@@ -77,21 +77,7 @@ public class EstoqueMinimoPanel extends ListaPanel<Insumo> implements Observer {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSolicitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSolicitarActionPerformed
-        criarSolicitacao();
-    }//GEN-LAST:event_btnSolicitarActionPerformed
-
-    @Override
-    public void atualizar() {
-        carregarTabela();
-    }
-
-    @Override
-    protected List<Insumo> buscarItens() {
-        return insumoController.buscarInsumosEstoqueMinimo();
-    }
-
-    private void criarSolicitacao() {
-        Insumo insumo = buscarInsumoSelecionado();
+        Insumo insumo = buscarSelecionado("Selecione um insumo na tabela");
         if (insumo == null) {
             return;
         }
@@ -100,34 +86,38 @@ public class EstoqueMinimoPanel extends ListaPanel<Insumo> implements Observer {
             return;
         }
         try {
-            Solicitacao solicitacao = solicitacaoController.salvar(mapearSolicitacao(insumo, quantidade));
+            Solicitacao solicitacao = new Solicitacao();
+            solicitacao.setInsumo(insumo);
+            solicitacao.setQuantidade(Double.parseDouble(quantidade));
+            solicitacao = solicitacaoController.salvar(solicitacao);
             mensagem("Solicitação " + solicitacao.getId() + " criada com sucesso");
         } catch (NumberFormatException ex) {
             mensagem("Quantidade inválida");
         } catch (RuntimeException ex) {
             mensagem(ex.getMessage());
         }
-    }
+    }//GEN-LAST:event_btnSolicitarActionPerformed
 
-    private Insumo buscarInsumoSelecionado() {
-        return buscarSelecionado(tabInsumo, "Selecione um insumo na tabela");
-    }
-
-    private Solicitacao mapearSolicitacao(Insumo insumo, String quantidade) {
-        Solicitacao solicitacao = new Solicitacao();
-        solicitacao.setInsumo(insumo);
-        solicitacao.setQuantidade(Double.parseDouble(quantidade));
-        return solicitacao;
+    @Override
+    public void atualizar() {
+        carregarTabela();
     }
 
     @Override
-    protected void preencherTabela(List<Insumo> insumos) {
-        DefaultTableModel tabelaInsumos = (DefaultTableModel) tabInsumo.getModel();
-        tabelaInsumos.setNumRows(0);
+    protected JTable getTabela() {
+        return tabInsumo;
+    }
 
-        insumos.forEach(insumo -> tabelaInsumos.addRow(new Object[]{
+    @Override
+    protected List<Insumo> buscarItens() {
+        return insumoController.buscarInsumosEstoqueMinimo();
+    }
+
+    @Override
+    protected Object[] mapearLinha(Insumo insumo) {
+        return new Object[]{
             insumo.getId(), insumo.getNome(), insumo.getValor(), insumo.getQuantidade(), insumo.getMinimo()
-        }));
+        };
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

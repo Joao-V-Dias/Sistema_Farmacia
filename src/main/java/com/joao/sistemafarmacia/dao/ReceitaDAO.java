@@ -15,8 +15,17 @@ public class ReceitaDAO extends DAO<Receita> {
     private static final String UPDATE = "UPDATE receita SET codigo=?, nome_medico=?, data_emissao=?, data_entrada=?, pedido_id=? WHERE receita_id=?";
     private static final String DELETE = "DELETE FROM receita WHERE receita_id=?";
 
-    public ReceitaDAO() {
+    private static ReceitaDAO instance;
+
+    private ReceitaDAO() {
         super(CREATE, READ, UPDATE, DELETE);
+    }
+
+    public static ReceitaDAO getInstance() {
+        if (instance == null) {
+            instance = new ReceitaDAO();
+        }
+        return instance;
     }
 
     @Override

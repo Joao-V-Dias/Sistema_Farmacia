@@ -2,11 +2,13 @@ package com.joao.sistemafarmacia.view;
 
 import com.joao.sistemafarmacia.model.Compra;
 import com.joao.sistemafarmacia.controller.AuditoriaController;
-import com.joao.sistemafarmacia.controller.ControllerFactory;
-import com.joao.sistemafarmacia.controller.Subject;
-import com.joao.sistemafarmacia.view.observer.Observer;
+import com.joao.sistemafarmacia.patterns.ConfirmarRecebimento;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
+import com.joao.sistemafarmacia.patterns.MarcarDivergente;
+import com.joao.sistemafarmacia.patterns.Subject;
+import com.joao.sistemafarmacia.patterns.Observer;
 import java.util.List;
-import javax.swing.table.DefaultTableModel;
+import javax.swing.JTable;
 
 public class AuditoriaRecebimentoPanel extends ListaPanel<Compra> implements Observer {
 
@@ -81,11 +83,29 @@ public class AuditoriaRecebimentoPanel extends ListaPanel<Compra> implements Obs
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnDivergenteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDivergenteActionPerformed
-        marcarDivergente();
+        Compra compra = buscarSelecionado("Selecione uma compra na tabela");
+        if (compra == null) {
+            return;
+        }
+        try {
+            auditoriaController.auditar(compra, new MarcarDivergente());
+            mensagem("Compra " + compra.getId() + " marcada como divergente");
+        } catch (RuntimeException ex) {
+            mensagem(ex.getMessage());
+        }
     }//GEN-LAST:event_btnDivergenteActionPerformed
 
     private void btnRecebidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRecebidoActionPerformed
-        confirmarRecebimento();
+        Compra compra = buscarSelecionado("Selecione uma compra na tabela");
+        if (compra == null) {
+            return;
+        }
+        try {
+            auditoriaController.auditar(compra, new ConfirmarRecebimento());
+            mensagem("Compra " + compra.getId() + " recebida, estoque atualizado");
+        } catch (RuntimeException ex) {
+            mensagem(ex.getMessage());
+        }
     }//GEN-LAST:event_btnRecebidoActionPerformed
 
     @Override
@@ -94,49 +114,21 @@ public class AuditoriaRecebimentoPanel extends ListaPanel<Compra> implements Obs
     }
 
     @Override
+    protected JTable getTabela() {
+        return tabCompra;
+    }
+
+    @Override
     protected List<Compra> buscarItens() {
         return auditoriaController.buscarCompras();
     }
 
-    private void confirmarRecebimento() {
-        Compra compra = buscarCompraSelecionada();
-        if (compra == null) {
-            return;
-        }
-        try {
-            auditoriaController.confirmarRecebimento(compra);
-            mensagem("Compra " + compra.getId() + " recebida, estoque atualizado");
-        } catch (RuntimeException ex) {
-            mensagem(ex.getMessage());
-        }
-    }
-
-    private void marcarDivergente() {
-        Compra compra = buscarCompraSelecionada();
-        if (compra == null) {
-            return;
-        }
-        try {
-            auditoriaController.marcarDivergente(compra);
-            mensagem("Compra " + compra.getId() + " marcada como divergente");
-        } catch (RuntimeException ex) {
-            mensagem(ex.getMessage());
-        }
-    }
-
-    private Compra buscarCompraSelecionada() {
-        return buscarSelecionado(tabCompra, "Selecione uma compra na tabela");
-    }
-
     @Override
-    protected void preencherTabela(List<Compra> compras) {
-        DefaultTableModel tabelaCompras = (DefaultTableModel) tabCompra.getModel();
-        tabelaCompras.setNumRows(0);
-
-        compras.forEach(compra -> tabelaCompras.addRow(new Object[]{
+    protected Object[] mapearLinha(Compra compra) {
+        return new Object[]{
             compra.getId(), compra.getInsumo().getNome(), compra.getCnpjFornecedor(), compra.getNumeroNotaFiscal(),
             compra.getQuantidade(), compra.getValor(), compra.getStatus()
-        }));
+        };
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

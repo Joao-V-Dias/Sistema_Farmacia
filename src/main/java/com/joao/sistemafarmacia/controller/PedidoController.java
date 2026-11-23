@@ -3,7 +3,9 @@ package com.joao.sistemafarmacia.controller;
 import com.joao.sistemafarmacia.dao.PedidoDAO;
 import com.joao.sistemafarmacia.model.Pedido;
 import com.joao.sistemafarmacia.model.Receita;
-import com.joao.sistemafarmacia.view.observer.Observer;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
+import com.joao.sistemafarmacia.patterns.Observer;
+import com.joao.sistemafarmacia.patterns.Subject;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,7 +17,7 @@ public class PedidoController implements Controller, Subject {
     private final List<Observer> observadores;
 
     public PedidoController() {
-        this.pedidoDAO = new PedidoDAO();
+        this.pedidoDAO = PedidoDAO.getInstance();
         this.receitaController = (ReceitaController) ControllerFactory.criar("receita");
         this.observadores = new ArrayList<>();
     }

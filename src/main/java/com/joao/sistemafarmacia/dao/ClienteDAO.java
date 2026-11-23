@@ -14,8 +14,17 @@ public class ClienteDAO extends DAO<Cliente> {
     private static final String UPDATE = "UPDATE cliente SET nome=?, telefone=?, rua=?, numero=?, cpf=?, data_nascimento=? WHERE cliente_id=?";
     private static final String DELETE = "DELETE FROM cliente WHERE cliente_id=?";
 
-    public ClienteDAO() {
+    private static ClienteDAO instance;
+
+    private ClienteDAO() {
         super(CREATE, READ, UPDATE, DELETE);
+    }
+
+    public static ClienteDAO getInstance() {
+        if (instance == null) {
+            instance = new ClienteDAO();
+        }
+        return instance;
     }
 
     @Override

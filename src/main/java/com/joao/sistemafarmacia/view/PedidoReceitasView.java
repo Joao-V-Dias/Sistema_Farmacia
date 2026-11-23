@@ -3,13 +3,12 @@ package com.joao.sistemafarmacia.view;
 import com.joao.sistemafarmacia.model.ItensReceita;
 import com.joao.sistemafarmacia.model.Receita;
 import com.joao.sistemafarmacia.controller.ReceitaController;
-import com.joao.sistemafarmacia.controller.ControllerFactory;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
-public class PedidoReceitasView extends javax.swing.JFrame {
+public class PedidoReceitasView extends Janela {
 
     private final ReceitaController receitaController;
     private List<Receita> receitas;
@@ -19,7 +18,16 @@ public class PedidoReceitasView extends javax.swing.JFrame {
         this.receitaController = (ReceitaController) ControllerFactory.criar("receita");
         this.receitas = new ArrayList<>();
         txtTitulo.setText("RECEITAS DO PEDIDO " + pedidoId);
-        carregarReceitas(pedidoId);
+        try {
+            receitas = receitaController.buscarReceitas(pedidoId);
+            DefaultTableModel tabelaReceitas = (DefaultTableModel) tabReceita.getModel();
+            receitas.forEach(receita -> tabelaReceitas.addRow(new Object[]{
+                receita.getId(), receita.getCodigo(), receita.getNomeMedico(),
+                receita.getDataEmissao(), receita.getDataEntrada()
+            }));
+        } catch (RuntimeException ex) {
+            mensagem(ex.getMessage());
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -107,47 +115,19 @@ public class PedidoReceitasView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void tabReceitaMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tabReceitaMousePressed
-        selecionarReceita(tabReceita.rowAtPoint(evt.getPoint()));
-    }//GEN-LAST:event_tabReceitaMousePressed
-
-    private void carregarReceitas(Long pedidoId) {
-        try {
-            receitas = receitaController.buscarReceitas(pedidoId);
-            preencherTabelaReceitas(receitas);
-        } catch (RuntimeException ex) {
-            mensagem(ex.getMessage());
+        int linha = tabReceita.rowAtPoint(evt.getPoint());
+        if (linha < 0) {
+            return;
         }
-    }
-
-    private void selecionarReceita(int linha) {
-        if (linha >= 0) {
-            preencherTabelaInsumos(receitas.get(tabReceita.convertRowIndexToModel(linha)).getInsumos());
-        }
-    }
-
-    private void preencherTabelaReceitas(List<Receita> receitas) {
-        DefaultTableModel tabelaReceitas = (DefaultTableModel) tabReceita.getModel();
-        tabelaReceitas.setNumRows(0);
-
-        receitas.forEach(receita -> tabelaReceitas.addRow(new Object[]{
-            receita.getId(), receita.getCodigo(), receita.getNomeMedico(),
-            receita.getDataEmissao(), receita.getDataEntrada()
-        }));
-    }
-
-    private void preencherTabelaInsumos(List<ItensReceita> itens) {
         DefaultTableModel tabelaInsumos = (DefaultTableModel) tabInsumo.getModel();
         tabelaInsumos.setNumRows(0);
-
-        itens.forEach(item -> tabelaInsumos.addRow(new Object[]{
-            item.getInsumo().getId(), item.getInsumo().getNome(), item.getInsumo().getValor(),
-            item.getQuantidade(), item.getInsumo().getValor() * item.getQuantidade()
-        }));
-    }
-
-    private void mensagem(String mensagem) {
-        JOptionPane.showMessageDialog(this, mensagem);
-    }
+        for (ItensReceita item : receitas.get(tabReceita.convertRowIndexToModel(linha)).getInsumos()) {
+            tabelaInsumos.addRow(new Object[]{
+                item.getInsumo().getId(), item.getInsumo().getNome(), item.getInsumo().getValor(),
+                item.getQuantidade(), item.getInsumo().getValor() * item.getQuantidade()
+            });
+        }
+    }//GEN-LAST:event_tabReceitaMousePressed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel2;

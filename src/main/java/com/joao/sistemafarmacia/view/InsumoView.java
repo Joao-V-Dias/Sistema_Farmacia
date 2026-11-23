@@ -2,10 +2,10 @@ package com.joao.sistemafarmacia.view;
 
 import com.joao.sistemafarmacia.model.Insumo;
 import com.joao.sistemafarmacia.controller.InsumoController;
-import com.joao.sistemafarmacia.controller.ControllerFactory;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
 import javax.swing.JOptionPane;
 
-public class InsumoView extends javax.swing.JFrame {
+public class InsumoView extends Janela {
 
     private final InsumoController insumoController;
 
@@ -15,9 +15,12 @@ public class InsumoView extends javax.swing.JFrame {
     }
 
     public InsumoView(Insumo insumo) {
-        initComponents();
-        this.insumoController = (InsumoController) ControllerFactory.criar("insumo");
-        mapearCampos(insumo);
+        this();
+        txtId.setText(String.valueOf(insumo.getId()));
+        txtNome.setText(insumo.getNome());
+        txtValor.setText(String.valueOf(insumo.getValor()));
+        txtQuantidade.setText(String.valueOf(insumo.getQuantidade()));
+        txtMinimo.setText(String.valueOf(insumo.getMinimo()));
         btnEditar.setEnabled(true);
         btnExcluir.setEnabled(true);
         btnSalvar.setEnabled(false);
@@ -148,18 +151,6 @@ public class InsumoView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
-        salvar();
-    }//GEN-LAST:event_btnSalvarActionPerformed
-
-    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
-        editar();
-    }//GEN-LAST:event_btnEditarActionPerformed
-
-    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
-        excluir();
-    }//GEN-LAST:event_btnExcluirActionPerformed
-
-    private void salvar() {
         try {
             Insumo insumo = insumoController.salvar(mapearInsumo());
             mensagem("Insumo " + insumo.getNome() + " salvo com sucesso");
@@ -167,9 +158,9 @@ public class InsumoView extends javax.swing.JFrame {
         } catch (RuntimeException ex) {
             mensagem(ex.getMessage());
         }
-    }
+    }//GEN-LAST:event_btnSalvarActionPerformed
 
-    private void editar() {
+    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
         try {
             Insumo insumo = mapearInsumo();
             insumo.setId(Long.valueOf(txtId.getText()));
@@ -179,9 +170,9 @@ public class InsumoView extends javax.swing.JFrame {
         } catch (RuntimeException ex) {
             mensagem(ex.getMessage());
         }
-    }
+    }//GEN-LAST:event_btnEditarActionPerformed
 
-    private void excluir() {
+    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
         if (JOptionPane.showConfirmDialog(this, "Deseja remover este item?") == 0) {
             try {
                 insumoController.deletar(Long.valueOf(txtId.getText()));
@@ -190,7 +181,7 @@ public class InsumoView extends javax.swing.JFrame {
                 mensagem(ex.getMessage());
             }
         }
-    }
+    }//GEN-LAST:event_btnExcluirActionPerformed
 
     private Insumo mapearInsumo() {
         Insumo insumo = new Insumo();
@@ -199,18 +190,6 @@ public class InsumoView extends javax.swing.JFrame {
         insumo.setQuantidade(Double.parseDouble(txtQuantidade.getText()));
         insumo.setMinimo(Double.parseDouble(txtMinimo.getText()));
         return insumo;
-    }
-
-    private void mapearCampos(Insumo insumo) {
-        txtId.setText(String.valueOf(insumo.getId()));
-        txtNome.setText(insumo.getNome());
-        txtValor.setText(String.valueOf(insumo.getValor()));
-        txtQuantidade.setText(String.valueOf(insumo.getQuantidade()));
-        txtMinimo.setText(String.valueOf(insumo.getMinimo()));
-    }
-
-    private void mensagem(String mensagem) {
-        JOptionPane.showMessageDialog(this, mensagem);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

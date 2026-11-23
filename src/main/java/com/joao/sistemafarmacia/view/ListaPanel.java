@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
 
 public abstract class ListaPanel<T> extends javax.swing.JPanel {
 
@@ -16,7 +17,9 @@ public abstract class ListaPanel<T> extends javax.swing.JPanel {
     public void carregarTabela() {
         try {
             itens = buscarItens();
-            preencherTabela(itens);
+            DefaultTableModel tabela = (DefaultTableModel) getTabela().getModel();
+            tabela.setNumRows(0);
+            itens.forEach(item -> tabela.addRow(mapearLinha(item)));
             aposCarregar();
         } catch (RuntimeException ex) {
             mensagem(ex.getMessage());
@@ -26,24 +29,26 @@ public abstract class ListaPanel<T> extends javax.swing.JPanel {
     protected void aposCarregar() {
     }
 
-    protected T buscarItem(JTable tabela, int linha) {
-        return itens.get(tabela.convertRowIndexToModel(linha));
+    protected T buscarItem(int linha) {
+        return itens.get(getTabela().convertRowIndexToModel(linha));
     }
 
-    protected T buscarSelecionado(JTable tabela, String aviso) {
-        int linha = tabela.getSelectedRow();
+    protected T buscarSelecionado(String aviso) {
+        int linha = getTabela().getSelectedRow();
         if (linha < 0) {
             mensagem(aviso);
             return null;
         }
-        return buscarItem(tabela, linha);
+        return buscarItem(linha);
     }
 
     protected void mensagem(String mensagem) {
         JOptionPane.showMessageDialog(this, mensagem);
     }
 
+    protected abstract JTable getTabela();
+
     protected abstract List<T> buscarItens();
 
-    protected abstract void preencherTabela(List<T> itens);
+    protected abstract Object[] mapearLinha(T item);
 }

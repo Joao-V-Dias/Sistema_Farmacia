@@ -9,7 +9,7 @@ public class ItensReceitaController implements Controller {
     private final ItensReceitaDAO itensReceitaDAO;
 
     public ItensReceitaController() {
-        this.itensReceitaDAO = new ItensReceitaDAO();
+        this.itensReceitaDAO = ItensReceitaDAO.getInstance();
     }
 
     public ItensReceita salvar(ItensReceita item) {

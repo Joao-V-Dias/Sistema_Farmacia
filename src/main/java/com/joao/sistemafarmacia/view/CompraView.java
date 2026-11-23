@@ -3,10 +3,9 @@ package com.joao.sistemafarmacia.view;
 import com.joao.sistemafarmacia.model.Compra;
 import com.joao.sistemafarmacia.model.Solicitacao;
 import com.joao.sistemafarmacia.controller.CompraController;
-import com.joao.sistemafarmacia.controller.ControllerFactory;
-import javax.swing.JOptionPane;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
 
-public class CompraView extends javax.swing.JFrame {
+public class CompraView extends Janela {
 
     private final CompraController compraController;
     private final Solicitacao solicitacao;
@@ -15,7 +14,10 @@ public class CompraView extends javax.swing.JFrame {
         initComponents();
         this.compraController = (CompraController) ControllerFactory.criar("compra");
         this.solicitacao = solicitacao;
-        mapearCampos(solicitacao);
+        txtSolicitacao.setText(String.valueOf(solicitacao.getId()));
+        txtInsumo.setText(solicitacao.getInsumo().getNome());
+        txtQuantidade.setText(String.valueOf(solicitacao.getQuantidade()));
+        txtValor.setText(String.valueOf(solicitacao.getValor()));
     }
 
     @SuppressWarnings("unchecked")
@@ -129,39 +131,20 @@ public class CompraView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
-        salvar();
-    }//GEN-LAST:event_btnSalvarActionPerformed
-
-    private void salvar() {
         try {
-            Compra compra = compraController.salvar(mapearCompra());
+            Compra compra = new Compra();
+            compra.setSolicitacao(solicitacao);
+            compra.setCnpjFornecedor(txtCnpj.getText());
+            compra.setNumeroNotaFiscal(txtNotaFiscal.getText());
+            compra.setQuantidade(Double.parseDouble(txtQuantidade.getText()));
+            compra.setValor(Double.parseDouble(txtValor.getText()));
+            compra = compraController.salvar(compra);
             mensagem("Compra " + compra.getId() + " registrada com sucesso");
             this.dispose();
         } catch (RuntimeException ex) {
             mensagem(ex.getMessage());
         }
-    }
-
-    private Compra mapearCompra() {
-        Compra compra = new Compra();
-        compra.setSolicitacao(solicitacao);
-        compra.setCnpjFornecedor(txtCnpj.getText());
-        compra.setNumeroNotaFiscal(txtNotaFiscal.getText());
-        compra.setQuantidade(Double.parseDouble(txtQuantidade.getText()));
-        compra.setValor(Double.parseDouble(txtValor.getText()));
-        return compra;
-    }
-
-    private void mapearCampos(Solicitacao solicitacao) {
-        txtSolicitacao.setText(String.valueOf(solicitacao.getId()));
-        txtInsumo.setText(solicitacao.getInsumo().getNome());
-        txtQuantidade.setText(String.valueOf(solicitacao.getQuantidade()));
-        txtValor.setText(String.valueOf(solicitacao.getValor()));
-    }
-
-    private void mensagem(String mensagem) {
-        JOptionPane.showMessageDialog(this, mensagem);
-    }
+    }//GEN-LAST:event_btnSalvarActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSalvar;

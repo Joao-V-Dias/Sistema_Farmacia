@@ -13,8 +13,17 @@ public class InsumoDAO extends DAO<Insumo> {
     private static final String UPDATE = "UPDATE insumo SET nome=?, valor=?, quantidade=?, minimo=? WHERE insumo_id=?";
     private static final String DELETE = "DELETE FROM insumo WHERE insumo_id=?";
 
-    public InsumoDAO() {
+    private static InsumoDAO instance;
+
+    private InsumoDAO() {
         super(CREATE, READ, UPDATE, DELETE);
+    }
+
+    public static InsumoDAO getInstance() {
+        if (instance == null) {
+            instance = new InsumoDAO();
+        }
+        return instance;
     }
 
     @Override

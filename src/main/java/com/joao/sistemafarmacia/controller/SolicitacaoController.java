@@ -2,7 +2,8 @@ package com.joao.sistemafarmacia.controller;
 
 import com.joao.sistemafarmacia.dao.SolicitacaoDAO;
 import com.joao.sistemafarmacia.model.Solicitacao;
-import com.joao.sistemafarmacia.view.observer.Observer;
+import com.joao.sistemafarmacia.patterns.Observer;
+import com.joao.sistemafarmacia.patterns.Subject;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +14,7 @@ public class SolicitacaoController implements Controller, Subject {
     private final List<Observer> observadores;
 
     public SolicitacaoController() {
-        this.solicitacaoDAO = new SolicitacaoDAO();
+        this.solicitacaoDAO = SolicitacaoDAO.getInstance();
         this.observadores = new ArrayList<>();
     }
 

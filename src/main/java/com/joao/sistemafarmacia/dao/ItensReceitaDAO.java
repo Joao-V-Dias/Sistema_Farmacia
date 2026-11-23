@@ -16,8 +16,17 @@ public class ItensReceitaDAO extends DAO<ItensReceita> {
     private static final String UPDATE = "UPDATE itens_receita SET receita_id=?, insumo_id=?, quantidade=? WHERE itens_receita_id=?";
     private static final String DELETE = "DELETE FROM itens_receita WHERE itens_receita_id=?";
 
-    public ItensReceitaDAO() {
+    private static ItensReceitaDAO instance;
+
+    private ItensReceitaDAO() {
         super(CREATE, READ, UPDATE, DELETE);
+    }
+
+    public static ItensReceitaDAO getInstance() {
+        if (instance == null) {
+            instance = new ItensReceitaDAO();
+        }
+        return instance;
     }
 
     @Override

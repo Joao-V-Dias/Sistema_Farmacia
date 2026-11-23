@@ -2,15 +2,12 @@ package com.joao.sistemafarmacia.view;
 
 import com.joao.sistemafarmacia.model.Usuario;
 import com.joao.sistemafarmacia.controller.UsuarioController;
-import com.joao.sistemafarmacia.controller.ControllerFactory;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
 import java.security.NoSuchAlgorithmException;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
 import javax.mail.internet.AddressException;
 import javax.swing.JOptionPane;
 
-public class UsuarioView extends javax.swing.JFrame {
+public class UsuarioView extends Janela {
 
     private final UsuarioController usuarioController;
 
@@ -20,9 +17,14 @@ public class UsuarioView extends javax.swing.JFrame {
     }
 
     public UsuarioView(Usuario usuario) {
-        initComponents();
-        this.usuarioController = (UsuarioController) ControllerFactory.criar("usuario");
-        mapearCampos(usuario);
+        this();
+        txtId.setText(String.valueOf(usuario.getId()));
+        txtNome.setText(usuario.getNome());
+        txtEmail.setText(usuario.getEmail());
+        txtCPF.setText(usuario.getCpf());
+        txtTelefone.setText(usuario.getTelefone());
+        txtCargo.setText(usuario.getCargo());
+        txtDataNascimento.setText(formatarData(usuario.getDataNascimento()));
         txtEmail.setEnabled(false);
         btnEditar.setEnabled(true);
         btnExcluir.setEnabled(true);
@@ -186,18 +188,6 @@ public class UsuarioView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
-        salvar();
-    }//GEN-LAST:event_btnSalvarActionPerformed
-
-    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
-        editar();
-    }//GEN-LAST:event_btnEditarActionPerformed
-
-    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
-        excluir();
-    }//GEN-LAST:event_btnExcluirActionPerformed
-
-    private void salvar() {
         try {
             Usuario usuario = usuarioController.salvar(mapearUsuario());
             mensagem("Usuário " + usuario.getNome() + " salvo com sucesso");
@@ -205,9 +195,9 @@ public class UsuarioView extends javax.swing.JFrame {
         } catch (AddressException | NoSuchAlgorithmException | RuntimeException ex) {
             mensagem(ex.getMessage());
         }
-    }
+    }//GEN-LAST:event_btnSalvarActionPerformed
 
-    private void editar() {
+    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
         try {
             Usuario usuario = mapearUsuario();
             usuario.setId(Long.valueOf(txtId.getText()));
@@ -217,9 +207,9 @@ public class UsuarioView extends javax.swing.JFrame {
         } catch (AddressException | NoSuchAlgorithmException | RuntimeException ex) {
             mensagem(ex.getMessage());
         }
-    }
+    }//GEN-LAST:event_btnEditarActionPerformed
 
-    private void excluir() {
+    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
         if (JOptionPane.showConfirmDialog(this, "Deseja remover este item?") == 0) {
             try {
                 usuarioController.deletar(Long.valueOf(txtId.getText()));
@@ -228,40 +218,14 @@ public class UsuarioView extends javax.swing.JFrame {
                 mensagem(ex.getMessage());
             }
         }
-    }
+    }//GEN-LAST:event_btnExcluirActionPerformed
 
     private Usuario mapearUsuario() throws AddressException, NoSuchAlgorithmException {
-        return new Usuario(txtEmail.getText(), validarSenha(), txtNome.getText(), txtCPF.getText(), txtTelefone.getText(),
-                lerDataNascimento(), txtCargo.getText());
-    }
-
-    private void mapearCampos(Usuario usuario) {
-        txtId.setText(String.valueOf(usuario.getId()));
-        txtNome.setText(usuario.getNome());
-        txtEmail.setText(usuario.getEmail());
-        txtCPF.setText(usuario.getCpf());
-        txtTelefone.setText(usuario.getTelefone());
-        txtCargo.setText(usuario.getCargo());
-        txtDataNascimento.setText(usuario.getDataNascimento() != null ? usuario.getDataNascimento().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) : "");
-    }
-
-    private String validarSenha() {
         if (!txtSenha.getText().equals(txtConfirmarSenha.getText())) {
             throw new IllegalArgumentException("As senhas digitadas não coincidem");
         }
-        return txtSenha.getText();
-    }
-
-    private LocalDate lerDataNascimento() {
-        try {
-            return LocalDate.parse(txtDataNascimento.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-        } catch (DateTimeParseException ex) {
-            throw new IllegalArgumentException("Data de nascimento inválida. Use o formato dd/mm/aaaa");
-        }
-    }
-
-    private void mensagem(String mensagem) {
-        JOptionPane.showMessageDialog(this, mensagem);
+        return new Usuario(txtEmail.getText(), txtSenha.getText(), txtNome.getText(), txtCPF.getText(), txtTelefone.getText(),
+                lerData(txtDataNascimento.getText(), "Data de nascimento"), txtCargo.getText());
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

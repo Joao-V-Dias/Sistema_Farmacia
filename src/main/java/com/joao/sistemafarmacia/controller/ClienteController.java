@@ -2,7 +2,8 @@ package com.joao.sistemafarmacia.controller;
 
 import com.joao.sistemafarmacia.dao.ClienteDAO;
 import com.joao.sistemafarmacia.model.Cliente;
-import com.joao.sistemafarmacia.view.observer.Observer;
+import com.joao.sistemafarmacia.patterns.Observer;
+import com.joao.sistemafarmacia.patterns.Subject;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,7 +13,7 @@ public class ClienteController implements Controller, Subject {
     private final List<Observer> observadores;
 
     public ClienteController() {
-        this.clienteDAO = new ClienteDAO();
+        this.clienteDAO = ClienteDAO.getInstance();
         this.observadores = new ArrayList<>();
     }
 

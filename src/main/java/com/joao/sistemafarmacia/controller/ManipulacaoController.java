@@ -3,6 +3,8 @@ package com.joao.sistemafarmacia.controller;
 import com.joao.sistemafarmacia.model.ItensReceita;
 import com.joao.sistemafarmacia.model.Pedido;
 import com.joao.sistemafarmacia.model.Receita;
+import com.joao.sistemafarmacia.patterns.AuditoriaStrategy;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
 import java.util.List;
 
 public class ManipulacaoController implements Controller {
@@ -45,19 +47,8 @@ public class ManipulacaoController implements Controller {
         return pedidoController.editar(pedido);
     }
 
-    public Pedido liberarEntrega(Pedido pedido) {
-        if (!pedido.getStatus().equals("MANIPULADO")) {
-            throw new IllegalArgumentException("Este pedido já foi auditado");
-        }
-        pedido.setStatus("LIBERADO PARA ENTREGA");
-        return pedidoController.editar(pedido);
-    }
-
-    public Pedido reprovar(Pedido pedido) {
-        if (!pedido.getStatus().equals("MANIPULADO")) {
-            throw new IllegalArgumentException("Este pedido já foi auditado");
-        }
-        pedido.setStatus("REPROVADO");
+    public Pedido auditar(Pedido pedido, AuditoriaStrategy<Pedido> strategy) {
+        strategy.auditar(pedido);
         return pedidoController.editar(pedido);
     }
 

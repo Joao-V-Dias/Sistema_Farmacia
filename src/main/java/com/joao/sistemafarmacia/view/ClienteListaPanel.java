@@ -2,10 +2,10 @@ package com.joao.sistemafarmacia.view;
 
 import com.joao.sistemafarmacia.model.Cliente;
 import com.joao.sistemafarmacia.controller.ClienteController;
-import com.joao.sistemafarmacia.controller.ControllerFactory;
-import com.joao.sistemafarmacia.view.observer.Observer;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
+import com.joao.sistemafarmacia.patterns.Observer;
 import java.util.List;
-import javax.swing.table.DefaultTableModel;
+import javax.swing.JTable;
 
 public class ClienteListaPanel extends ListaPanel<Cliente> implements Observer {
 
@@ -80,12 +80,15 @@ public class ClienteListaPanel extends ListaPanel<Cliente> implements Observer {
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtBuscarClienteCaretUpdate(javax.swing.event.CaretEvent evt) {//GEN-FIRST:event_txtBuscarClienteCaretUpdate
-        buscarClientes();
+        carregarTabela();
     }//GEN-LAST:event_txtBuscarClienteCaretUpdate
 
     private void tabClienteMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tabClienteMousePressed
         if (evt.getClickCount() == 2) {
-            abrirCliente(tabCliente.rowAtPoint(evt.getPoint()));
+            int linha = tabCliente.rowAtPoint(evt.getPoint());
+            if (linha >= 0) {
+                new ClienteView(buscarItem(linha)).setVisible(true);
+            }
         }
     }//GEN-LAST:event_tabClienteMousePressed
 
@@ -95,34 +98,21 @@ public class ClienteListaPanel extends ListaPanel<Cliente> implements Observer {
     }
 
     @Override
-    protected List<Cliente> buscarItens() {
-        return clienteController.buscarClientes();
-    }
-
-    private void buscarClientes() {
-        try {
-            itens = clienteController.buscarClientes(txtBuscarCliente.getText());
-            preencherTabela(itens);
-        } catch (RuntimeException ex) {
-            mensagem(ex.getMessage());
-        }
-    }
-
-    private void abrirCliente(int linha) {
-        if (linha >= 0) {
-            new ClienteView(buscarItem(tabCliente, linha)).setVisible(true);
-        }
+    protected JTable getTabela() {
+        return tabCliente;
     }
 
     @Override
-    protected void preencherTabela(List<Cliente> clientes) {
-        DefaultTableModel tabelaClientes = (DefaultTableModel) tabCliente.getModel();
-        tabelaClientes.setNumRows(0);
+    protected List<Cliente> buscarItens() {
+        return clienteController.buscarClientes(txtBuscarCliente.getText());
+    }
 
-        clientes.forEach(cliente -> tabelaClientes.addRow(new Object[]{
+    @Override
+    protected Object[] mapearLinha(Cliente cliente) {
+        return new Object[]{
             cliente.getId(), cliente.getNome(), cliente.getCpf(), cliente.getTelefone(),
             cliente.getDataNascimento(), cliente.getRua(), cliente.getNumero()
-        }));
+        };
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

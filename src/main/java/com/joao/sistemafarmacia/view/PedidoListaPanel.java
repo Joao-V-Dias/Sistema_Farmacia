@@ -2,10 +2,10 @@ package com.joao.sistemafarmacia.view;
 
 import com.joao.sistemafarmacia.model.Pedido;
 import com.joao.sistemafarmacia.controller.PedidoController;
-import com.joao.sistemafarmacia.controller.ControllerFactory;
-import com.joao.sistemafarmacia.view.observer.Observer;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
+import com.joao.sistemafarmacia.patterns.Observer;
 import java.util.List;
-import javax.swing.table.DefaultTableModel;
+import javax.swing.JTable;
 
 public class PedidoListaPanel extends ListaPanel<Pedido> implements Observer {
 
@@ -76,12 +76,15 @@ public class PedidoListaPanel extends ListaPanel<Pedido> implements Observer {
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtCpfCaretUpdate(javax.swing.event.CaretEvent evt) {//GEN-FIRST:event_txtCpfCaretUpdate
-        buscarPedidos();
+        carregarTabela();
     }//GEN-LAST:event_txtCpfCaretUpdate
 
     private void tabPedidoMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tabPedidoMousePressed
         if (evt.getClickCount() == 2) {
-            abrirPedido(tabPedido.rowAtPoint(evt.getPoint()));
+            int linha = tabPedido.rowAtPoint(evt.getPoint());
+            if (linha >= 0) {
+                new PedidoReceitasView(buscarItem(linha).getId()).setVisible(true);
+            }
         }
     }//GEN-LAST:event_tabPedidoMousePressed
 
@@ -91,34 +94,21 @@ public class PedidoListaPanel extends ListaPanel<Pedido> implements Observer {
     }
 
     @Override
-    protected List<Pedido> buscarItens() {
-        return pedidoController.buscarPedidos();
-    }
-
-    private void buscarPedidos() {
-        try {
-            itens = pedidoController.buscarPedidosPorCpf(txtCpf.getText());
-            preencherTabela(itens);
-        } catch (RuntimeException ex) {
-            mensagem(ex.getMessage());
-        }
-    }
-
-    private void abrirPedido(int linha) {
-        if (linha >= 0) {
-            new PedidoReceitasView(buscarItem(tabPedido, linha).getId()).setVisible(true);
-        }
+    protected JTable getTabela() {
+        return tabPedido;
     }
 
     @Override
-    protected void preencherTabela(List<Pedido> pedidos) {
-        DefaultTableModel tabelaPedidos = (DefaultTableModel) tabPedido.getModel();
-        tabelaPedidos.setNumRows(0);
+    protected List<Pedido> buscarItens() {
+        return pedidoController.buscarPedidosPorCpf(txtCpf.getText());
+    }
 
-        pedidos.forEach(pedido -> tabelaPedidos.addRow(new Object[]{
+    @Override
+    protected Object[] mapearLinha(Pedido pedido) {
+        return new Object[]{
             pedido.getId(), pedido.getCliente().getNome(), pedido.getCliente().getCpf(),
             pedido.getDataPedido(), pedido.getValor(), pedido.getStatus()
-        }));
+        };
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

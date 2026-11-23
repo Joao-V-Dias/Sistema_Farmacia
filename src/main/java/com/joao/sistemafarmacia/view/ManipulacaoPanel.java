@@ -4,12 +4,12 @@ import com.joao.sistemafarmacia.model.ItensReceita;
 import com.joao.sistemafarmacia.model.Pedido;
 import com.joao.sistemafarmacia.model.Receita;
 import com.joao.sistemafarmacia.controller.ManipulacaoController;
-import com.joao.sistemafarmacia.controller.ControllerFactory;
-import com.joao.sistemafarmacia.controller.Subject;
-import com.joao.sistemafarmacia.view.observer.Observer;
-import java.util.ArrayList;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
+import com.joao.sistemafarmacia.patterns.Subject;
+import com.joao.sistemafarmacia.patterns.Observer;
 import java.util.List;
 import javax.swing.JOptionPane;
+import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
 public class ManipulacaoPanel extends ListaPanel<Pedido> implements Observer {
@@ -109,35 +109,27 @@ public class ManipulacaoPanel extends ListaPanel<Pedido> implements Observer {
 
     private void tabPedidoMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tabPedidoMousePressed
         int linha = tabPedido.rowAtPoint(evt.getPoint());
-        if (linha >= 0) {
-            carregarReceitas(buscarItem(tabPedido, linha));
+        if (linha < 0) {
+            return;
+        }
+        try {
+            DefaultTableModel tabelaReceitas = (DefaultTableModel) tabReceita.getModel();
+            tabelaReceitas.setNumRows(0);
+            for (Receita receita : manipulacaoController.buscarReceitas(buscarItem(linha).getId())) {
+                for (ItensReceita item : receita.getInsumos()) {
+                    tabelaReceitas.addRow(new Object[]{
+                        receita.getCodigo(), receita.getNomeMedico(), item.getInsumo().getNome(),
+                        item.getQuantidade(), item.getInsumo().getQuantidade()
+                    });
+                }
+            }
+        } catch (RuntimeException ex) {
+            mensagem(ex.getMessage());
         }
     }//GEN-LAST:event_tabPedidoMousePressed
 
     private void btnManipuladoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManipuladoActionPerformed
-        marcarManipulado();
-    }//GEN-LAST:event_btnManipuladoActionPerformed
-
-    @Override
-    public void atualizar() {
-        carregarTabela();
-    }
-
-    @Override
-    protected List<Pedido> buscarItens() {
-        return manipulacaoController.buscarPedidos();
-    }
-
-    private void carregarReceitas(Pedido pedido) {
-        try {
-            preencherTabelaReceitas(manipulacaoController.buscarReceitas(pedido.getId()));
-        } catch (RuntimeException ex) {
-            mensagem(ex.getMessage());
-        }
-    }
-
-    private void marcarManipulado() {
-        Pedido pedido = buscarPedidoSelecionado();
+        Pedido pedido = buscarSelecionado("Selecione um pedido na tabela");
         if (pedido == null) {
             return;
         }
@@ -149,40 +141,34 @@ public class ManipulacaoPanel extends ListaPanel<Pedido> implements Observer {
                 mensagem(ex.getMessage());
             }
         }
-    }
+    }//GEN-LAST:event_btnManipuladoActionPerformed
 
-    private Pedido buscarPedidoSelecionado() {
-        return buscarSelecionado(tabPedido, "Selecione um pedido na tabela");
+    @Override
+    public void atualizar() {
+        carregarTabela();
     }
 
     @Override
-    protected void preencherTabela(List<Pedido> pedidos) {
-        DefaultTableModel tabelaPedidos = (DefaultTableModel) tabPedido.getModel();
-        tabelaPedidos.setNumRows(0);
+    protected JTable getTabela() {
+        return tabPedido;
+    }
 
-        pedidos.forEach(pedido -> tabelaPedidos.addRow(new Object[]{
+    @Override
+    protected List<Pedido> buscarItens() {
+        return manipulacaoController.buscarPedidos();
+    }
+
+    @Override
+    protected Object[] mapearLinha(Pedido pedido) {
+        return new Object[]{
             pedido.getId(), pedido.getCliente().getNome(), pedido.getCliente().getCpf(),
             pedido.getDataPedido(), pedido.getValor(), pedido.getStatus()
-        }));
+        };
     }
 
     @Override
     protected void aposCarregar() {
-        preencherTabelaReceitas(new ArrayList<>());
-    }
-
-    private void preencherTabelaReceitas(List<Receita> receitas) {
-        DefaultTableModel tabelaReceitas = (DefaultTableModel) tabReceita.getModel();
-        tabelaReceitas.setNumRows(0);
-
-        for (Receita receita : receitas) {
-            for (ItensReceita item : receita.getInsumos()) {
-                tabelaReceitas.addRow(new Object[]{
-                    receita.getCodigo(), receita.getNomeMedico(), item.getInsumo().getNome(),
-                    item.getQuantidade(), item.getInsumo().getQuantidade()
-                });
-            }
-        }
+        ((DefaultTableModel) tabReceita.getModel()).setNumRows(0);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

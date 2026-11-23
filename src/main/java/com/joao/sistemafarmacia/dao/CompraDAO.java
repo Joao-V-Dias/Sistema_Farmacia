@@ -15,8 +15,17 @@ public class CompraDAO extends DAO<Compra> {
     private static final String UPDATE = "UPDATE compra SET solicitacao_id=?, insumo_id=?, cnpj_fornecedor=?, numero_nota_fiscal=?, quantidade=?, valor=?, status=? WHERE compra_id=?";
     private static final String DELETE = "DELETE FROM compra WHERE compra_id=?";
 
-    public CompraDAO() {
+    private static CompraDAO instance;
+
+    private CompraDAO() {
         super(CREATE, READ, UPDATE, DELETE);
+    }
+
+    public static CompraDAO getInstance() {
+        if (instance == null) {
+            instance = new CompraDAO();
+        }
+        return instance;
     }
 
     @Override

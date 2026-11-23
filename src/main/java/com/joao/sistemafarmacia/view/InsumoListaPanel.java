@@ -2,10 +2,10 @@ package com.joao.sistemafarmacia.view;
 
 import com.joao.sistemafarmacia.model.Insumo;
 import com.joao.sistemafarmacia.controller.InsumoController;
-import com.joao.sistemafarmacia.controller.ControllerFactory;
-import com.joao.sistemafarmacia.view.observer.Observer;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
+import com.joao.sistemafarmacia.patterns.Observer;
 import java.util.List;
-import javax.swing.table.DefaultTableModel;
+import javax.swing.JTable;
 
 public class InsumoListaPanel extends ListaPanel<Insumo> implements Observer {
 
@@ -79,12 +79,15 @@ public class InsumoListaPanel extends ListaPanel<Insumo> implements Observer {
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtInsumoCaretUpdate(javax.swing.event.CaretEvent evt) {//GEN-FIRST:event_txtInsumoCaretUpdate
-        buscarInsumos();
+        carregarTabela();
     }//GEN-LAST:event_txtInsumoCaretUpdate
 
     private void tabInsumoMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tabInsumoMousePressed
         if (evt.getClickCount() == 2) {
-            abrirInsumo(tabInsumo.rowAtPoint(evt.getPoint()));
+            int linha = tabInsumo.rowAtPoint(evt.getPoint());
+            if (linha >= 0) {
+                new InsumoView(buscarItem(linha)).setVisible(true);
+            }
         }
     }//GEN-LAST:event_tabInsumoMousePressed
 
@@ -94,33 +97,20 @@ public class InsumoListaPanel extends ListaPanel<Insumo> implements Observer {
     }
 
     @Override
-    protected List<Insumo> buscarItens() {
-        return insumoController.buscarInsumos();
-    }
-
-    private void buscarInsumos() {
-        try {
-            itens = insumoController.buscarInsumos(txtInsumo.getText());
-            preencherTabela(itens);
-        } catch (RuntimeException ex) {
-            mensagem(ex.getMessage());
-        }
-    }
-
-    private void abrirInsumo(int linha) {
-        if (linha >= 0) {
-            new InsumoView(buscarItem(tabInsumo, linha)).setVisible(true);
-        }
+    protected JTable getTabela() {
+        return tabInsumo;
     }
 
     @Override
-    protected void preencherTabela(List<Insumo> insumos) {
-        DefaultTableModel tabelaInsumos = (DefaultTableModel) tabInsumo.getModel();
-        tabelaInsumos.setNumRows(0);
+    protected List<Insumo> buscarItens() {
+        return insumoController.buscarInsumos(txtInsumo.getText());
+    }
 
-        insumos.forEach(insumo -> tabelaInsumos.addRow(new Object[]{
+    @Override
+    protected Object[] mapearLinha(Insumo insumo) {
+        return new Object[]{
             insumo.getId(), insumo.getNome(), insumo.getValor(), insumo.getQuantidade(), insumo.getMinimo()
-        }));
+        };
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

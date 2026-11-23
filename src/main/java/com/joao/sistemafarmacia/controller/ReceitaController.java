@@ -3,6 +3,7 @@ package com.joao.sistemafarmacia.controller;
 import com.joao.sistemafarmacia.dao.ReceitaDAO;
 import com.joao.sistemafarmacia.model.ItensReceita;
 import com.joao.sistemafarmacia.model.Receita;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
 import java.util.List;
 
 public class ReceitaController implements Controller {
@@ -11,7 +12,7 @@ public class ReceitaController implements Controller {
     private final ItensReceitaController itensReceitaController;
 
     public ReceitaController() {
-        this.receitaDAO = new ReceitaDAO();
+        this.receitaDAO = ReceitaDAO.getInstance();
         this.itensReceitaController = (ItensReceitaController) ControllerFactory.criar("itensReceita");
     }
 

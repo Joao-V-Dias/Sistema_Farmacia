@@ -1,4 +1,17 @@
-package com.joao.sistemafarmacia.controller;
+package com.joao.sistemafarmacia.patterns;
+
+import com.joao.sistemafarmacia.controller.AuditoriaController;
+import com.joao.sistemafarmacia.controller.ClienteController;
+import com.joao.sistemafarmacia.controller.CompraController;
+import com.joao.sistemafarmacia.controller.Controller;
+import com.joao.sistemafarmacia.controller.FinanceiroController;
+import com.joao.sistemafarmacia.controller.InsumoController;
+import com.joao.sistemafarmacia.controller.ItensReceitaController;
+import com.joao.sistemafarmacia.controller.ManipulacaoController;
+import com.joao.sistemafarmacia.controller.PedidoController;
+import com.joao.sistemafarmacia.controller.ReceitaController;
+import com.joao.sistemafarmacia.controller.SolicitacaoController;
+import com.joao.sistemafarmacia.controller.UsuarioController;
 
 public class ControllerFactory {
 

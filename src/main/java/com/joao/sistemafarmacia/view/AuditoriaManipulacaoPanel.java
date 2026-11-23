@@ -4,11 +4,13 @@ import com.joao.sistemafarmacia.model.ItensReceita;
 import com.joao.sistemafarmacia.model.Pedido;
 import com.joao.sistemafarmacia.model.Receita;
 import com.joao.sistemafarmacia.controller.AuditoriaController;
-import com.joao.sistemafarmacia.controller.ControllerFactory;
-import com.joao.sistemafarmacia.controller.Subject;
-import com.joao.sistemafarmacia.view.observer.Observer;
-import java.util.ArrayList;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
+import com.joao.sistemafarmacia.patterns.LiberarEntrega;
+import com.joao.sistemafarmacia.patterns.Subject;
+import com.joao.sistemafarmacia.patterns.Observer;
+import com.joao.sistemafarmacia.patterns.ReprovarManipulacao;
 import java.util.List;
+import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
 public class AuditoriaManipulacaoPanel extends ListaPanel<Pedido> implements Observer {
@@ -115,17 +117,49 @@ public class AuditoriaManipulacaoPanel extends ListaPanel<Pedido> implements Obs
 
     private void tabPedidoMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tabPedidoMousePressed
         int linha = tabPedido.rowAtPoint(evt.getPoint());
-        if (linha >= 0) {
-            carregarReceitas(buscarItem(tabPedido, linha));
+        if (linha < 0) {
+            return;
+        }
+        try {
+            DefaultTableModel tabelaReceitas = (DefaultTableModel) tabReceita.getModel();
+            tabelaReceitas.setNumRows(0);
+            for (Receita receita : auditoriaController.buscarReceitas(buscarItem(linha).getId())) {
+                for (ItensReceita item : receita.getInsumos()) {
+                    tabelaReceitas.addRow(new Object[]{
+                        receita.getCodigo(), receita.getNomeMedico(), item.getInsumo().getNome(),
+                        item.getQuantidade(), item.getInsumo().getQuantidade()
+                    });
+                }
+            }
+        } catch (RuntimeException ex) {
+            mensagem(ex.getMessage());
         }
     }//GEN-LAST:event_tabPedidoMousePressed
 
     private void btnReprovarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReprovarActionPerformed
-        reprovar();
+        Pedido pedido = buscarSelecionado("Selecione um pedido na tabela");
+        if (pedido == null) {
+            return;
+        }
+        try {
+            auditoriaController.auditar(pedido, new ReprovarManipulacao());
+            mensagem("Pedido " + pedido.getId() + " reprovado");
+        } catch (RuntimeException ex) {
+            mensagem(ex.getMessage());
+        }
     }//GEN-LAST:event_btnReprovarActionPerformed
 
     private void btnLiberarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLiberarActionPerformed
-        liberarEntrega();
+        Pedido pedido = buscarSelecionado("Selecione um pedido na tabela");
+        if (pedido == null) {
+            return;
+        }
+        try {
+            auditoriaController.auditar(pedido, new LiberarEntrega());
+            mensagem("Pedido " + pedido.getId() + " liberado para entrega");
+        } catch (RuntimeException ex) {
+            mensagem(ex.getMessage());
+        }
     }//GEN-LAST:event_btnLiberarActionPerformed
 
     @Override
@@ -134,76 +168,26 @@ public class AuditoriaManipulacaoPanel extends ListaPanel<Pedido> implements Obs
     }
 
     @Override
+    protected JTable getTabela() {
+        return tabPedido;
+    }
+
+    @Override
     protected List<Pedido> buscarItens() {
         return auditoriaController.buscarPedidosManipulados();
     }
 
-    private void carregarReceitas(Pedido pedido) {
-        try {
-            preencherTabelaReceitas(auditoriaController.buscarReceitas(pedido.getId()));
-        } catch (RuntimeException ex) {
-            mensagem(ex.getMessage());
-        }
-    }
-
-    private void liberarEntrega() {
-        Pedido pedido = buscarPedidoSelecionado();
-        if (pedido == null) {
-            return;
-        }
-        try {
-            auditoriaController.liberarEntrega(pedido);
-            mensagem("Pedido " + pedido.getId() + " liberado para entrega");
-        } catch (RuntimeException ex) {
-            mensagem(ex.getMessage());
-        }
-    }
-
-    private void reprovar() {
-        Pedido pedido = buscarPedidoSelecionado();
-        if (pedido == null) {
-            return;
-        }
-        try {
-            auditoriaController.reprovarManipulacao(pedido);
-            mensagem("Pedido " + pedido.getId() + " reprovado");
-        } catch (RuntimeException ex) {
-            mensagem(ex.getMessage());
-        }
-    }
-
-    private Pedido buscarPedidoSelecionado() {
-        return buscarSelecionado(tabPedido, "Selecione um pedido na tabela");
-    }
-
     @Override
-    protected void preencherTabela(List<Pedido> pedidos) {
-        DefaultTableModel tabelaPedidos = (DefaultTableModel) tabPedido.getModel();
-        tabelaPedidos.setNumRows(0);
-
-        pedidos.forEach(pedido -> tabelaPedidos.addRow(new Object[]{
+    protected Object[] mapearLinha(Pedido pedido) {
+        return new Object[]{
             pedido.getId(), pedido.getCliente().getNome(), pedido.getCliente().getCpf(),
             pedido.getDataPedido(), pedido.getValor(), pedido.getStatus()
-        }));
+        };
     }
 
     @Override
     protected void aposCarregar() {
-        preencherTabelaReceitas(new ArrayList<>());
-    }
-
-    private void preencherTabelaReceitas(List<Receita> receitas) {
-        DefaultTableModel tabelaReceitas = (DefaultTableModel) tabReceita.getModel();
-        tabelaReceitas.setNumRows(0);
-
-        for (Receita receita : receitas) {
-            for (ItensReceita item : receita.getInsumos()) {
-                tabelaReceitas.addRow(new Object[]{
-                    receita.getCodigo(), receita.getNomeMedico(), item.getInsumo().getNome(),
-                    item.getQuantidade(), item.getInsumo().getQuantidade()
-                });
-            }
-        }
+        ((DefaultTableModel) tabReceita.getModel()).setNumRows(0);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

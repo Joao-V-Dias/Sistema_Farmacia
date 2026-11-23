@@ -1,6 +1,4 @@
-package com.joao.sistemafarmacia.controller;
-
-import com.joao.sistemafarmacia.view.observer.Observer;
+package com.joao.sistemafarmacia.patterns;
 
 public interface Subject {
     void adicionarObservador(Observer observer);

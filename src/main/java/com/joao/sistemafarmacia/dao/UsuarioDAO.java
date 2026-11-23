@@ -15,8 +15,17 @@ public class UsuarioDAO extends DAO<Usuario> {
     private static final String UPDATE = "UPDATE usuario SET email=?, nome=?, senha=?, telefone=?, cpf=?, data_nascimento=?, cargo=? WHERE usuario_id=?";
     private static final String DELETE = "DELETE FROM usuario WHERE usuario_id=?";
 
-    public UsuarioDAO() {
+    private static UsuarioDAO instance;
+
+    private UsuarioDAO() {
         super(CREATE, READ, UPDATE, DELETE);
+    }
+
+    public static UsuarioDAO getInstance() {
+        if (instance == null) {
+            instance = new UsuarioDAO();
+        }
+        return instance;
     }
 
     @Override

@@ -1,4 +1,4 @@
-package com.joao.sistemafarmacia.view.observer;
+package com.joao.sistemafarmacia.patterns;
 
 public interface Observer {
     void atualizar();

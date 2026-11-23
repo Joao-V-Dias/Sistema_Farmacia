@@ -14,21 +14,18 @@ public class Conexao {
     private static Connection conn;
 
     private Conexao() {
-    }
-
-    public static Connection getInstance() {
-        if (conn == null) {
-            conectar();
-        }
-        return conn;
-    }
-
-    private static void conectar() {
         try {
             Class.forName(DRIVER);
             conn = DriverManager.getConnection(URL, USUARIO, SENHA);
         } catch (SQLException | ClassNotFoundException e) {
             throw new RuntimeException("Não foi possível conectar ao banco de dados", e);
         }
+    }
+
+    public static Connection getInstance() {
+        if (conn == null) {
+            new Conexao();
+        }
+        return conn;
     }
 }

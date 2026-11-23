@@ -2,10 +2,10 @@ package com.joao.sistemafarmacia.view;
 
 import com.joao.sistemafarmacia.model.Usuario;
 import com.joao.sistemafarmacia.controller.UsuarioController;
-import com.joao.sistemafarmacia.controller.ControllerFactory;
-import com.joao.sistemafarmacia.view.observer.Observer;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
+import com.joao.sistemafarmacia.patterns.Observer;
 import java.util.List;
-import javax.swing.table.DefaultTableModel;
+import javax.swing.JTable;
 
 public class UsuarioListaPanel extends ListaPanel<Usuario> implements Observer {
 
@@ -79,12 +79,15 @@ public class UsuarioListaPanel extends ListaPanel<Usuario> implements Observer {
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtUsuarioCaretUpdate(javax.swing.event.CaretEvent evt) {//GEN-FIRST:event_txtUsuarioCaretUpdate
-        buscarUsuarios();
+        carregarTabela();
     }//GEN-LAST:event_txtUsuarioCaretUpdate
 
     private void tabUsuarioMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tabUsuarioMousePressed
         if (evt.getClickCount() == 2) {
-            abrirUsuario(tabUsuario.rowAtPoint(evt.getPoint()));
+            int linha = tabUsuario.rowAtPoint(evt.getPoint());
+            if (linha >= 0) {
+                new UsuarioView(buscarItem(linha)).setVisible(true);
+            }
         }
     }//GEN-LAST:event_tabUsuarioMousePressed
 
@@ -94,34 +97,21 @@ public class UsuarioListaPanel extends ListaPanel<Usuario> implements Observer {
     }
 
     @Override
-    protected List<Usuario> buscarItens() {
-        return usuarioController.buscarUsuarios();
-    }
-
-    private void buscarUsuarios() {
-        try {
-            itens = usuarioController.buscarUsuarios(txtUsuario.getText());
-            preencherTabela(itens);
-        } catch (RuntimeException ex) {
-            mensagem(ex.getMessage());
-        }
-    }
-
-    private void abrirUsuario(int linha) {
-        if (linha >= 0) {
-            new UsuarioView(buscarItem(tabUsuario, linha)).setVisible(true);
-        }
+    protected JTable getTabela() {
+        return tabUsuario;
     }
 
     @Override
-    protected void preencherTabela(List<Usuario> usuarios) {
-        DefaultTableModel tabelaUsuarios = (DefaultTableModel) tabUsuario.getModel();
-        tabelaUsuarios.setNumRows(0);
+    protected List<Usuario> buscarItens() {
+        return usuarioController.buscarUsuarios(txtUsuario.getText());
+    }
 
-        usuarios.forEach(usuario -> tabelaUsuarios.addRow(new Object[]{
+    @Override
+    protected Object[] mapearLinha(Usuario usuario) {
+        return new Object[]{
             usuario.getId(), usuario.getNome(), usuario.getCpf(), usuario.getTelefone(),
             usuario.getDataNascimento(), usuario.getEmail(), usuario.getCargo()
-        }));
+        };
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

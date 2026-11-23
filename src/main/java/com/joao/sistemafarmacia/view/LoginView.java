@@ -2,12 +2,11 @@ package com.joao.sistemafarmacia.view;
 
 import com.joao.sistemafarmacia.model.Usuario;
 import com.joao.sistemafarmacia.controller.UsuarioController;
-import com.joao.sistemafarmacia.controller.ControllerFactory;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
 import java.security.NoSuchAlgorithmException;
 import javax.mail.internet.AddressException;
-import javax.swing.JOptionPane;
 
-public class LoginView extends javax.swing.JFrame {
+public class LoginView extends Janela {
 
     private final UsuarioController usuarioController;
 
@@ -99,12 +98,11 @@ public class LoginView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
-        fazerLogin();
-    }//GEN-LAST:event_btnLoginActionPerformed
-
-    private void fazerLogin() {
         try {
-            if (usuarioController.fazerLogin(mapearUsuario())) {
+            Usuario usuario = new Usuario();
+            usuario.setEmail(txtmail.getText());
+            usuario.setSenha(txtSenha.getText());
+            if (usuarioController.fazerLogin(usuario)) {
                 new Index().setVisible(true);
                 this.dispose();
                 return;
@@ -113,18 +111,7 @@ public class LoginView extends javax.swing.JFrame {
         } catch (AddressException | NoSuchAlgorithmException | RuntimeException ex) {
             mensagem(ex.getMessage());
         }
-    }
-
-    private Usuario mapearUsuario() throws AddressException {
-        Usuario usuario = new Usuario();
-        usuario.setEmail(txtmail.getText());
-        usuario.setSenha(txtSenha.getText());
-        return usuario;
-    }
-
-    private void mensagem(String mensagem) {
-        JOptionPane.showMessageDialog(this, mensagem);
-    }
+    }//GEN-LAST:event_btnLoginActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLogin;

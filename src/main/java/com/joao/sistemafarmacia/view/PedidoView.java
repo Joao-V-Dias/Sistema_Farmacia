@@ -9,16 +9,13 @@ import com.joao.sistemafarmacia.controller.ClienteController;
 import com.joao.sistemafarmacia.controller.InsumoController;
 import com.joao.sistemafarmacia.controller.PedidoController;
 import com.joao.sistemafarmacia.controller.ReceitaController;
-import com.joao.sistemafarmacia.controller.ControllerFactory;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
-public class PedidoView extends javax.swing.JFrame {
+public class PedidoView extends Janela {
 
     private final PedidoController pedidoController;
     private final ReceitaController receitaController;
@@ -262,62 +259,6 @@ public class PedidoView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtCpfCaretUpdate(javax.swing.event.CaretEvent evt) {//GEN-FIRST:event_txtCpfCaretUpdate
-        buscarClientes();
-    }//GEN-LAST:event_txtCpfCaretUpdate
-
-    private void btnAdicionarReceitaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdicionarReceitaActionPerformed
-        adicionarReceita();
-    }//GEN-LAST:event_btnAdicionarReceitaActionPerformed
-
-    private void tabReceitasMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tabReceitasMousePressed
-        selecionarReceita(tabReceitas.rowAtPoint(evt.getPoint()));
-    }//GEN-LAST:event_tabReceitasMousePressed
-
-    private void btnRemoverReceitaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoverReceitaActionPerformed
-        removerReceita();
-    }//GEN-LAST:event_btnRemoverReceitaActionPerformed
-
-    private void txtInsumoCaretUpdate(javax.swing.event.CaretEvent evt) {//GEN-FIRST:event_txtInsumoCaretUpdate
-        carregarInsumos();
-    }//GEN-LAST:event_txtInsumoCaretUpdate
-
-    private void btnAdicionarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdicionarActionPerformed
-        adicionarItem();
-    }//GEN-LAST:event_btnAdicionarActionPerformed
-
-    private void btnRemoverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoverActionPerformed
-        removerItem();
-    }//GEN-LAST:event_btnRemoverActionPerformed
-
-    private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
-        salvar();
-    }//GEN-LAST:event_btnSalvarActionPerformed
-
-    private void salvar() {
-        try {
-            Pedido pedido = pedidoController.salvar(mapearPedido());
-            mensagem("Pedido " + pedido.getId() + " salvo com sucesso");
-            this.dispose();
-        } catch (RuntimeException ex) {
-            mensagem(ex.getMessage());
-        }
-    }
-
-    private Pedido mapearPedido() {
-        validarCliente();
-        Pedido pedido = new Pedido();
-        pedido.setCliente(clientes.get(cbCliente.getSelectedIndex()));
-        pedido.setReceitas(receitas);
-        return pedido;
-    }
-
-    private void validarCliente() {
-        if (cbCliente.getSelectedIndex() < 0) {
-            throw new IllegalArgumentException("Busque e selecione um cliente");
-        }
-    }
-
-    private void buscarClientes() {
         try {
             clientes = clienteController.buscarClientes(txtCpf.getText());
             cbCliente.removeAllItems();
@@ -325,65 +266,45 @@ public class PedidoView extends javax.swing.JFrame {
         } catch (RuntimeException ex) {
             mensagem(ex.getMessage());
         }
-    }
+    }//GEN-LAST:event_txtCpfCaretUpdate
 
-    private void adicionarReceita() {
+    private void btnAdicionarReceitaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdicionarReceitaActionPerformed
         try {
-            Receita receita = mapearReceita();
+            if (txtCodigo.getText().isBlank()) {
+                throw new IllegalArgumentException("Informe o código da receita");
+            }
+            for (Receita receita : receitas) {
+                if (receita.getCodigo().equals(txtCodigo.getText())) {
+                    throw new IllegalArgumentException("Esta receita já foi adicionada");
+                }
+            }
+            Receita receita = new Receita();
+            receita.setCodigo(txtCodigo.getText());
+            receita.setNomeMedico(txtNomeMedico.getText());
+            receita.setDataEmissao(lerData(txtDataEmissao.getText(), "Data de emissão"));
+            receita.setDataEntrada(LocalDate.now());
+            receita.setInsumos(new ArrayList<>());
+
             receitas.add(receita);
             receitaSelecionada = receita;
-            limparCamposReceita();
+            txtCodigo.setText("");
+            txtNomeMedico.setText("");
+            txtDataEmissao.setText("");
             atualizarTabelas();
         } catch (IllegalArgumentException ex) {
             mensagem(ex.getMessage());
         }
-    }
+    }//GEN-LAST:event_btnAdicionarReceitaActionPerformed
 
-    private Receita mapearReceita() {
-        validarCodigoReceita();
-
-        Receita receita = new Receita();
-        receita.setCodigo(txtCodigo.getText());
-        receita.setNomeMedico(txtNomeMedico.getText());
-        receita.setDataEmissao(lerDataEmissao());
-        receita.setDataEntrada(LocalDate.now());
-        receita.setInsumos(new ArrayList<>());
-        return receita;
-    }
-
-    private void validarCodigoReceita() {
-        if (txtCodigo.getText().isBlank()) {
-            throw new IllegalArgumentException("Informe o código da receita");
-        }
-        for (Receita receita : receitas) {
-            if (receita.getCodigo().equals(txtCodigo.getText())) {
-                throw new IllegalArgumentException("Esta receita já foi adicionada");
-            }
-        }
-    }
-
-    private LocalDate lerDataEmissao() {
-        try {
-            return LocalDate.parse(txtDataEmissao.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-        } catch (DateTimeParseException ex) {
-            throw new IllegalArgumentException("Data de emissão inválida. Use o formato dd/mm/aaaa");
-        }
-    }
-
-    private void limparCamposReceita() {
-        txtCodigo.setText("");
-        txtNomeMedico.setText("");
-        txtDataEmissao.setText("");
-    }
-
-    private void selecionarReceita(int linha) {
+    private void tabReceitasMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tabReceitasMousePressed
+        int linha = tabReceitas.rowAtPoint(evt.getPoint());
         if (linha >= 0) {
             receitaSelecionada = receitas.get(tabReceitas.convertRowIndexToModel(linha));
-            preencherTabelaItens(receitaSelecionada);
+            atualizarTabelas();
         }
-    }
+    }//GEN-LAST:event_tabReceitasMousePressed
 
-    private void removerReceita() {
+    private void btnRemoverReceitaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoverReceitaActionPerformed
         int linha = tabReceitas.getSelectedRow();
         if (linha < 0) {
             mensagem("Selecione uma receita na tabela");
@@ -394,7 +315,70 @@ public class PedidoView extends javax.swing.JFrame {
             receitaSelecionada = null;
         }
         atualizarTabelas();
-    }
+    }//GEN-LAST:event_btnRemoverReceitaActionPerformed
+
+    private void txtInsumoCaretUpdate(javax.swing.event.CaretEvent evt) {//GEN-FIRST:event_txtInsumoCaretUpdate
+        carregarInsumos();
+    }//GEN-LAST:event_txtInsumoCaretUpdate
+
+    private void btnAdicionarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdicionarActionPerformed
+        try {
+            if (receitaSelecionada == null) {
+                throw new IllegalArgumentException("Adicione ou selecione uma receita");
+            }
+            if (cbInsumo.getSelectedIndex() < 0) {
+                throw new IllegalArgumentException("Selecione um insumo");
+            }
+            Insumo insumo = insumos.get(cbInsumo.getSelectedIndex());
+            for (ItensReceita item : receitaSelecionada.getInsumos()) {
+                if (item.getInsumo().getId().equals(insumo.getId())) {
+                    throw new IllegalArgumentException("Este insumo já foi adicionado");
+                }
+            }
+            double quantidade = Double.parseDouble(txtQuantidade.getText());
+            if (quantidade <= 0) {
+                throw new IllegalArgumentException("A quantidade deve ser maior que zero");
+            }
+            ItensReceita item = new ItensReceita();
+            item.setInsumo(insumo);
+            item.setQuantidade(quantidade);
+
+            receitaSelecionada.getInsumos().add(item);
+            txtQuantidade.setText("");
+            atualizarTabelas();
+        } catch (NumberFormatException ex) {
+            mensagem("Quantidade inválida");
+        } catch (IllegalArgumentException ex) {
+            mensagem(ex.getMessage());
+        }
+    }//GEN-LAST:event_btnAdicionarActionPerformed
+
+    private void btnRemoverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoverActionPerformed
+        int linha = tabItens.getSelectedRow();
+        if (receitaSelecionada == null || linha < 0) {
+            mensagem("Selecione um insumo na tabela");
+            return;
+        }
+        receitaSelecionada.getInsumos().remove(tabItens.convertRowIndexToModel(linha));
+        atualizarTabelas();
+    }//GEN-LAST:event_btnRemoverActionPerformed
+
+    private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
+        if (cbCliente.getSelectedIndex() < 0) {
+            mensagem("Busque e selecione um cliente");
+            return;
+        }
+        try {
+            Pedido pedido = new Pedido();
+            pedido.setCliente(clientes.get(cbCliente.getSelectedIndex()));
+            pedido.setReceitas(receitas);
+            pedido = pedidoController.salvar(pedido);
+            mensagem("Pedido " + pedido.getId() + " salvo com sucesso");
+            this.dispose();
+        } catch (RuntimeException ex) {
+            mensagem(ex.getMessage());
+        }
+    }//GEN-LAST:event_btnSalvarActionPerformed
 
     private void carregarInsumos() {
         try {
@@ -407,99 +391,25 @@ public class PedidoView extends javax.swing.JFrame {
         }
     }
 
-    private void adicionarItem() {
-        try {
-            validarReceitaSelecionada();
-            ItensReceita item = mapearItem();
-            receitaSelecionada.getInsumos().add(item);
-            txtQuantidade.setText("");
-            atualizarTabelas();
-        } catch (NumberFormatException ex) {
-            mensagem("Quantidade inválida");
-        } catch (IllegalArgumentException ex) {
-            mensagem(ex.getMessage());
-        }
-    }
-
-    private void validarReceitaSelecionada() {
-        if (receitaSelecionada == null) {
-            throw new IllegalArgumentException("Adicione ou selecione uma receita");
-        }
-    }
-
-    private ItensReceita mapearItem() {
-        Insumo insumo = buscarInsumoSelecionado();
-
-        double quantidade = Double.parseDouble(txtQuantidade.getText());
-        if (quantidade <= 0) {
-            throw new IllegalArgumentException("A quantidade deve ser maior que zero");
-        }
-
-        ItensReceita item = new ItensReceita();
-        item.setInsumo(insumo);
-        item.setQuantidade(quantidade);
-        return item;
-    }
-
-    private Insumo buscarInsumoSelecionado() {
-        if (cbInsumo.getSelectedIndex() < 0) {
-            throw new IllegalArgumentException("Selecione um insumo");
-        }
-        Insumo insumo = insumos.get(cbInsumo.getSelectedIndex());
-        for (ItensReceita item : receitaSelecionada.getInsumos()) {
-            if (item.getInsumo().getId().equals(insumo.getId())) {
-                throw new IllegalArgumentException("Este insumo já foi adicionado");
-            }
-        }
-        return insumo;
-    }
-
-    private void removerItem() {
-        int linha = tabItens.getSelectedRow();
-        if (receitaSelecionada == null || linha < 0) {
-            mensagem("Selecione um insumo na tabela");
-            return;
-        }
-        receitaSelecionada.getInsumos().remove(tabItens.convertRowIndexToModel(linha));
-        atualizarTabelas();
-    }
-
     private void atualizarTabelas() {
-        preencherTabelaReceitas(receitas);
-        preencherTabelaItens(receitaSelecionada);
-        txtValorTotal.setText(String.valueOf(pedidoController.calcularTotal(receitas)));
-    }
-
-    private void preencherTabelaReceitas(List<Receita> receitas) {
         DefaultTableModel tabelaReceitas = (DefaultTableModel) tabReceitas.getModel();
         tabelaReceitas.setNumRows(0);
-
         receitas.forEach(receita -> tabelaReceitas.addRow(new Object[]{
             receita.getCodigo(), receita.getNomeMedico(), receita.getDataEmissao(), receitaController.calcularValor(receita)
         }));
 
+        DefaultTableModel tabelaItens = (DefaultTableModel) tabItens.getModel();
+        tabelaItens.setNumRows(0);
         if (receitaSelecionada != null) {
             int indice = receitas.indexOf(receitaSelecionada);
             tabReceitas.setRowSelectionInterval(indice, indice);
-        }
-    }
-
-    private void preencherTabelaItens(Receita receita) {
-        DefaultTableModel tabelaItens = (DefaultTableModel) tabItens.getModel();
-        tabelaItens.setNumRows(0);
-
-        if (receita == null) {
-            return;
+            receitaSelecionada.getInsumos().forEach(item -> tabelaItens.addRow(new Object[]{
+                item.getInsumo().getId(), item.getInsumo().getNome(), item.getInsumo().getValor(),
+                item.getQuantidade(), item.getInsumo().getValor() * item.getQuantidade()
+            }));
         }
 
-        receita.getInsumos().forEach(item -> tabelaItens.addRow(new Object[]{
-            item.getInsumo().getId(), item.getInsumo().getNome(), item.getInsumo().getValor(),
-            item.getQuantidade(), item.getInsumo().getValor() * item.getQuantidade()
-        }));
-    }
-
-    private void mensagem(String mensagem) {
-        JOptionPane.showMessageDialog(this, mensagem);
+        txtValorTotal.setText(String.valueOf(pedidoController.calcularTotal(receitas)));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

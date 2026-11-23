@@ -16,8 +16,17 @@ public class PedidoDAO extends DAO<Pedido> {
     private static final String UPDATE = "UPDATE pedido SET data_pedido=?, cliente_id=?, valor=?, status=? WHERE pedido_id=?";
     private static final String DELETE = "DELETE FROM pedido WHERE pedido_id=?";
 
-    public PedidoDAO() {
+    private static PedidoDAO instance;
+
+    private PedidoDAO() {
         super(CREATE, READ, UPDATE, DELETE);
+    }
+
+    public static PedidoDAO getInstance() {
+        if (instance == null) {
+            instance = new PedidoDAO();
+        }
+        return instance;
     }
 
     @Override

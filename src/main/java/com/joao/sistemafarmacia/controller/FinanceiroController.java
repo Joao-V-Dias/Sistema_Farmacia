@@ -3,6 +3,7 @@ package com.joao.sistemafarmacia.controller;
 import com.joao.sistemafarmacia.dao.FinanceiroDAO;
 import com.joao.sistemafarmacia.model.Compra;
 import com.joao.sistemafarmacia.model.Solicitacao;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
 import java.util.List;
 
 public class FinanceiroController implements Controller {
@@ -12,7 +13,7 @@ public class FinanceiroController implements Controller {
     private final CompraController compraController;
 
     public FinanceiroController() {
-        this.financeiroDAO = new FinanceiroDAO();
+        this.financeiroDAO = FinanceiroDAO.getInstance();
         this.solicitacaoController = (SolicitacaoController) ControllerFactory.criar("solicitacao");
         this.compraController = (CompraController) ControllerFactory.criar("compra");
     }

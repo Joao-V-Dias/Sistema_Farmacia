@@ -3,23 +3,20 @@ package com.joao.sistemafarmacia.view;
 import com.joao.sistemafarmacia.model.Compra;
 import com.joao.sistemafarmacia.model.Solicitacao;
 import com.joao.sistemafarmacia.controller.FinanceiroController;
-import com.joao.sistemafarmacia.controller.ControllerFactory;
-import com.joao.sistemafarmacia.controller.Subject;
-import com.joao.sistemafarmacia.view.observer.Observer;
-import java.util.ArrayList;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
+import com.joao.sistemafarmacia.patterns.Subject;
+import com.joao.sistemafarmacia.patterns.Observer;
 import java.util.List;
-import javax.swing.JOptionPane;
+import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
-public class FinanceiroPanel extends javax.swing.JPanel implements Observer {
+public class FinanceiroPanel extends ListaPanel<Solicitacao> implements Observer {
 
     private final FinanceiroController financeiroController;
-    private List<Solicitacao> solicitacoes;
 
     public FinanceiroPanel() {
         initComponents();
         this.financeiroController = (FinanceiroController) ControllerFactory.criar("financeiro");
-        this.solicitacoes = new ArrayList<>();
         ((Subject) ControllerFactory.criar("insumo")).adicionarObservador(this);
         ((Subject) ControllerFactory.criar("solicitacao")).adicionarObservador(this);
         ((Subject) ControllerFactory.criar("compra")).adicionarObservador(this);
@@ -146,7 +143,11 @@ public class FinanceiroPanel extends javax.swing.JPanel implements Observer {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnRegistrarCompraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarCompraActionPerformed
-        registrarCompra();
+        Solicitacao solicitacao = buscarSelecionado("Selecione uma solicitação na tabela");
+        if (solicitacao == null) {
+            return;
+        }
+        new CompraView(solicitacao).setVisible(true);
     }//GEN-LAST:event_btnRegistrarCompraActionPerformed
 
     @Override
@@ -154,61 +155,37 @@ public class FinanceiroPanel extends javax.swing.JPanel implements Observer {
         carregarTabela();
     }
 
-    public void carregarTabela() {
-        try {
-            txtValorEstoque.setText(String.valueOf(financeiroController.buscarValorEstoque()));
-
-            solicitacoes = financeiroController.buscarSolicitacoes();
-            preencherTabelaSolicitacoes(solicitacoes);
-            txtTotalSolicitacoes.setText(String.valueOf(financeiroController.calcularTotalSolicitacoes(solicitacoes)));
-
-            List<Compra> compras = financeiroController.buscarCompras();
-            preencherTabelaCompras(compras);
-            txtTotalCompras.setText(String.valueOf(financeiroController.calcularTotalCompras(compras)));
-        } catch (RuntimeException ex) {
-            mensagem(ex.getMessage());
-        }
+    @Override
+    protected JTable getTabela() {
+        return tabSolicitacao;
     }
 
-    private void registrarCompra() {
-        Solicitacao solicitacao = buscarSolicitacaoSelecionada();
-        if (solicitacao == null) {
-            return;
-        }
-        new CompraView(solicitacao).setVisible(true);
+    @Override
+    protected List<Solicitacao> buscarItens() {
+        return financeiroController.buscarSolicitacoes();
     }
 
-    private Solicitacao buscarSolicitacaoSelecionada() {
-        int linha = tabSolicitacao.getSelectedRow();
-        if (linha < 0) {
-            mensagem("Selecione uma solicitação na tabela");
-            return null;
-        }
-        return solicitacoes.get(tabSolicitacao.convertRowIndexToModel(linha));
-    }
-
-    private void preencherTabelaSolicitacoes(List<Solicitacao> solicitacoes) {
-        DefaultTableModel tabelaSolicitacoes = (DefaultTableModel) tabSolicitacao.getModel();
-        tabelaSolicitacoes.setNumRows(0);
-
-        solicitacoes.forEach(solicitacao -> tabelaSolicitacoes.addRow(new Object[]{
+    @Override
+    protected Object[] mapearLinha(Solicitacao solicitacao) {
+        return new Object[]{
             solicitacao.getId(), solicitacao.getInsumo().getNome(), solicitacao.getQuantidade(),
             solicitacao.getValor(), solicitacao.getDataSolicitacao(), solicitacao.getStatus()
-        }));
+        };
     }
 
-    private void preencherTabelaCompras(List<Compra> compras) {
+    @Override
+    protected void aposCarregar() {
+        txtValorEstoque.setText(String.valueOf(financeiroController.buscarValorEstoque()));
+        txtTotalSolicitacoes.setText(String.valueOf(financeiroController.calcularTotalSolicitacoes(itens)));
+
+        List<Compra> compras = financeiroController.buscarCompras();
         DefaultTableModel tabelaCompras = (DefaultTableModel) tabCompra.getModel();
         tabelaCompras.setNumRows(0);
-
         compras.forEach(compra -> tabelaCompras.addRow(new Object[]{
             compra.getId(), compra.getInsumo().getNome(), compra.getCnpjFornecedor(), compra.getNumeroNotaFiscal(),
             compra.getQuantidade(), compra.getValor(), compra.getStatus()
         }));
-    }
-
-    private void mensagem(String mensagem) {
-        JOptionPane.showMessageDialog(this, mensagem);
+        txtTotalCompras.setText(String.valueOf(financeiroController.calcularTotalCompras(compras)));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

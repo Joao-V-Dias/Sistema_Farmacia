@@ -2,8 +2,9 @@ package com.joao.sistemafarmacia.controller;
 
 import com.joao.sistemafarmacia.dao.UsuarioDAO;
 import com.joao.sistemafarmacia.model.Usuario;
+import com.joao.sistemafarmacia.patterns.Observer;
+import com.joao.sistemafarmacia.patterns.Subject;
 import com.joao.sistemafarmacia.util.Hash;
-import com.joao.sistemafarmacia.view.observer.Observer;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,7 +16,7 @@ public class UsuarioController implements Controller, Subject {
     private final List<Observer> observadores;
 
     public UsuarioController() {
-        this.usuarioDAO = new UsuarioDAO();
+        this.usuarioDAO = UsuarioDAO.getInstance();
         this.observadores = new ArrayList<>();
     }
 

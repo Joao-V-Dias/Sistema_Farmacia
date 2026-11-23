@@ -2,13 +2,10 @@ package com.joao.sistemafarmacia.view;
 
 import com.joao.sistemafarmacia.model.Cliente;
 import com.joao.sistemafarmacia.controller.ClienteController;
-import com.joao.sistemafarmacia.controller.ControllerFactory;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
 import javax.swing.JOptionPane;
 
-public class ClienteView extends javax.swing.JFrame {
+public class ClienteView extends Janela {
 
     private final ClienteController clienteController;
 
@@ -18,9 +15,14 @@ public class ClienteView extends javax.swing.JFrame {
     }
 
     public ClienteView(Cliente cliente) {
-        initComponents();
-        this.clienteController = (ClienteController) ControllerFactory.criar("cliente");
-        mapearCampos(cliente);
+        this();
+        txtId.setText(String.valueOf(cliente.getId()));
+        txtNome.setText(cliente.getNome());
+        txtCPF.setText(cliente.getCpf());
+        txtTelefone.setText(cliente.getTelefone());
+        txtRua.setText(cliente.getRua());
+        txtNumero.setText(cliente.getNumero());
+        txtDataNascimento.setText(formatarData(cliente.getDataNascimento()));
         btnEditar.setEnabled(true);
         btnExcluir.setEnabled(true);
         btnSalvar.setEnabled(false);
@@ -167,18 +169,6 @@ public class ClienteView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
-        salvar();
-    }//GEN-LAST:event_btnSalvarActionPerformed
-
-    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
-        editar();
-    }//GEN-LAST:event_btnEditarActionPerformed
-
-    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
-        excluir();
-    }//GEN-LAST:event_btnExcluirActionPerformed
-
-    private void salvar() {
         try {
             Cliente cliente = clienteController.salvar(mapearCliente());
             mensagem("Cliente " + cliente.getNome() + " salvo com sucesso");
@@ -186,9 +176,9 @@ public class ClienteView extends javax.swing.JFrame {
         } catch (RuntimeException ex) {
             mensagem(ex.getMessage());
         }
-    }
+    }//GEN-LAST:event_btnSalvarActionPerformed
 
-    private void editar() {
+    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
         try {
             Cliente cliente = mapearCliente();
             cliente.setId(Long.valueOf(txtId.getText()));
@@ -198,9 +188,9 @@ public class ClienteView extends javax.swing.JFrame {
         } catch (RuntimeException ex) {
             mensagem(ex.getMessage());
         }
-    }
+    }//GEN-LAST:event_btnEditarActionPerformed
 
-    private void excluir() {
+    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
         if (JOptionPane.showConfirmDialog(this, "Deseja remover este item?") == 0) {
             try {
                 clienteController.deletar(Long.valueOf(txtId.getText()));
@@ -209,33 +199,11 @@ public class ClienteView extends javax.swing.JFrame {
                 mensagem(ex.getMessage());
             }
         }
-    }
+    }//GEN-LAST:event_btnExcluirActionPerformed
 
     private Cliente mapearCliente() {
-        return new Cliente(txtNome.getText(), txtCPF.getText(), txtTelefone.getText(), lerDataNascimento(),
-                txtRua.getText(), txtNumero.getText());
-    }
-
-    private void mapearCampos(Cliente cliente) {
-        txtId.setText(String.valueOf(cliente.getId()));
-        txtNome.setText(cliente.getNome());
-        txtCPF.setText(cliente.getCpf());
-        txtTelefone.setText(cliente.getTelefone());
-        txtRua.setText(cliente.getRua());
-        txtNumero.setText(cliente.getNumero());
-        txtDataNascimento.setText(cliente.getDataNascimento() != null ? cliente.getDataNascimento().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) : "");
-    }
-
-    private LocalDate lerDataNascimento() {
-        try {
-            return LocalDate.parse(txtDataNascimento.getText(), DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-        } catch (DateTimeParseException ex) {
-            throw new IllegalArgumentException("Data de nascimento inválida. Use o formato dd/mm/aaaa");
-        }
-    }
-
-    private void mensagem(String mensagem) {
-        JOptionPane.showMessageDialog(this, mensagem);
+        return new Cliente(txtNome.getText(), txtCPF.getText(), txtTelefone.getText(),
+                lerData(txtDataNascimento.getText(), "Data de nascimento"), txtRua.getText(), txtNumero.getText());
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

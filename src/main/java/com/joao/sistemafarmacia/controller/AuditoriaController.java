@@ -3,6 +3,8 @@ package com.joao.sistemafarmacia.controller;
 import com.joao.sistemafarmacia.model.Compra;
 import com.joao.sistemafarmacia.model.Pedido;
 import com.joao.sistemafarmacia.model.Receita;
+import com.joao.sistemafarmacia.patterns.AuditoriaStrategy;
+import com.joao.sistemafarmacia.patterns.ControllerFactory;
 import java.util.List;
 
 public class AuditoriaController implements Controller {
@@ -19,12 +21,8 @@ public class AuditoriaController implements Controller {
         return compraController.buscarCompras();
     }
 
-    public Compra confirmarRecebimento(Compra compra) {
-        return compraController.confirmarRecebimento(compra);
-    }
-
-    public Compra marcarDivergente(Compra compra) {
-        return compraController.marcarDivergente(compra);
+    public Compra auditar(Compra compra, AuditoriaStrategy<Compra> strategy) {
+        return compraController.auditar(compra, strategy);
     }
 
     public List<Pedido> buscarPedidosManipulados() {
@@ -35,11 +33,7 @@ public class AuditoriaController implements Controller {
         return manipulacaoController.buscarReceitas(pedidoId);
     }
 
-    public Pedido liberarEntrega(Pedido pedido) {
-        return manipulacaoController.liberarEntrega(pedido);
-    }
-
-    public Pedido reprovarManipulacao(Pedido pedido) {
-        return manipulacaoController.reprovar(pedido);
+    public Pedido auditar(Pedido pedido, AuditoriaStrategy<Pedido> strategy) {
+        return manipulacaoController.auditar(pedido, strategy);
     }
 }

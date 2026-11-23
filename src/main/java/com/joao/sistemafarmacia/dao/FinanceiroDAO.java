@@ -8,10 +8,19 @@ import java.sql.SQLException;
 
 public class FinanceiroDAO {
 
+    private static FinanceiroDAO instance;
+
     private final Connection conn;
 
-    public FinanceiroDAO() {
+    private FinanceiroDAO() {
         this.conn = Conexao.getInstance();
+    }
+
+    public static FinanceiroDAO getInstance() {
+        if (instance == null) {
+            instance = new FinanceiroDAO();
+        }
+        return instance;
     }
 
     public double buscarValorEstoque() {
