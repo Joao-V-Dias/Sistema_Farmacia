@@ -8,6 +8,10 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
 
+/**
+ *
+ * @author Joao
+ */
 public class PedidoReceitasView extends Janela {
 
     private final ReceitaController receitaController;

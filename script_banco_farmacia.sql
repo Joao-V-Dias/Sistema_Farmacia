@@ -1,12 +1,10 @@
-SET client_encoding = 'UTF8';
-
 CREATE TABLE usuario (
     usuario_id      SERIAL PRIMARY KEY,
     nome            VARCHAR(150) NOT NULL,
-    email           VARCHAR(150) NOT NULL,
+    email           VARCHAR(150) NOT NULL UNIQUE,
     senha           VARCHAR(255) NOT NULL,
-    cpf             VARCHAR(14) NOT NULL,
-    telefone        VARCHAR(14) NOT NULL,
+    cpf             VARCHAR(11) NOT NULL,
+    telefone        VARCHAR(11) NOT NULL,
     cargo           VARCHAR(50) NOT NULL,
     data_nascimento DATE
 );
@@ -29,12 +27,17 @@ CREATE TABLE insumo (
     minimo     NUMERIC(10, 3) NOT NULL DEFAULT 0 CHECK (minimo >= 0)
 );
 
+CREATE TABLE valor_estoque (
+    valor_estoque_id INTEGER PRIMARY KEY,
+    valor_total      NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    data_atualizacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE pedido (
     pedido_id   BIGSERIAL PRIMARY KEY,
     data_pedido DATE NOT NULL DEFAULT CURRENT_DATE,
     cliente_id  BIGINT NOT NULL REFERENCES cliente (cliente_id),
     valor       NUMERIC(10, 2) NOT NULL DEFAULT 0 CHECK (valor >= 0),
-    observacao  VARCHAR(255),
     status      VARCHAR(30) NOT NULL
 );
 
@@ -54,12 +57,6 @@ CREATE TABLE itens_receita (
     insumo_id        BIGINT NOT NULL REFERENCES insumo (insumo_id),
     quantidade       NUMERIC(10, 3) NOT NULL CHECK (quantidade > 0),
     UNIQUE (receita_id, insumo_id)
-);
-
-CREATE TABLE valor_estoque (
-    valor_estoque_id INTEGER PRIMARY KEY,
-    valor_total      NUMERIC(12, 2) NOT NULL DEFAULT 0,
-    data_atualizacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE solicitacao (
@@ -98,3 +95,6 @@ FOR EACH STATEMENT
 EXECUTE FUNCTION atualizar_valor_estoque();
 
 INSERT INTO valor_estoque (valor_estoque_id, valor_total) VALUES (1, 0);
+
+INSERT INTO usuario (nome, email, senha, cpf, telefone, cargo, data_nascimento)
+VALUES ('ADMINISTRADOR', 'admin@farmacia.com', '21232f297a57a5a743894a0e4a801fc3', '00000000000', '00000000000', 'ADMINISTRADOR', NULL);

@@ -4,6 +4,10 @@ import java.math.BigInteger;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
+/**
+ *
+ * @author Joao
+ */
 public class Hash {
 
     private static final String ALGORITMO = "MD5";

@@ -5,6 +5,10 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import javax.swing.JOptionPane;
 
+/**
+ *
+ * @author Joao
+ */
 public class Janela extends javax.swing.JFrame {
 
     protected void mensagem(String mensagem) {

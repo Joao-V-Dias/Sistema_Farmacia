@@ -13,6 +13,10 @@ import com.joao.sistemafarmacia.controller.ReceitaController;
 import com.joao.sistemafarmacia.controller.SolicitacaoController;
 import com.joao.sistemafarmacia.controller.UsuarioController;
 
+/**
+ *
+ * @author Joao
+ */
 public class ControllerFactory {
 
     private static AuditoriaController auditoriaController;

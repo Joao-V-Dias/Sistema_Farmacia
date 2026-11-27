@@ -2,6 +2,10 @@ package com.joao.sistemafarmacia.model;
 
 import java.time.LocalDate;
 
+/**
+ *
+ * @author Joao
+ */
 public class Solicitacao implements Entidade {
     private Long id;
     private Insumo insumo;

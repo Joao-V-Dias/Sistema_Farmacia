@@ -4,6 +4,10 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
+/**
+ *
+ * @author Joao
+ */
 public class Conexao {
 
     private static final String DRIVER = "org.postgresql.Driver";

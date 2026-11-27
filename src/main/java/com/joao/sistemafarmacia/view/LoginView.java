@@ -6,6 +6,10 @@ import com.joao.sistemafarmacia.patterns.ControllerFactory;
 import java.security.NoSuchAlgorithmException;
 import javax.mail.internet.AddressException;
 
+/**
+ *
+ * @author Joao
+ */
 public class LoginView extends Janela {
 
     private final UsuarioController usuarioController;

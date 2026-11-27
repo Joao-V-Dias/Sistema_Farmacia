@@ -6,6 +6,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 
+/**
+ *
+ * @author Joao
+ */
 public class InsumoDAO extends DAO<Insumo> {
 
     private static final String CREATE = "INSERT INTO insumo (nome, valor, quantidade, minimo) VALUES (?, ?, ?, ?)";

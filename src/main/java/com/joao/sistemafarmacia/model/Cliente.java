@@ -3,6 +3,10 @@ package com.joao.sistemafarmacia.model;
 import java.time.LocalDate;
 import java.util.List;
 
+/**
+ *
+ * @author Joao
+ */
 public class Cliente extends Pessoa {
     private String rua;
     private String numero;

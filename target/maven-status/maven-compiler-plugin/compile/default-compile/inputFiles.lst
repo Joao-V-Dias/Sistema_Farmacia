@@ -31,6 +31,9 @@ C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\model\Solicitacao.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\model\Usuario.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\AuditoriaStrategy.java
+C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\Balanca.java
+C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\BalancaAdapter.java
+C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\BalancaLegada.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\ConfirmarRecebimento.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\ControllerFactory.java
 C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\LiberarEntrega.java

@@ -5,6 +5,10 @@ import com.joao.sistemafarmacia.controller.InsumoController;
 import com.joao.sistemafarmacia.patterns.ControllerFactory;
 import javax.swing.JOptionPane;
 
+/**
+ *
+ * @author Joao
+ */
 public class InsumoView extends Janela {
 
     private final InsumoController insumoController;

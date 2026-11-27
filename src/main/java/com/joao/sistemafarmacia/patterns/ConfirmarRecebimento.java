@@ -3,6 +3,10 @@ package com.joao.sistemafarmacia.patterns;
 import com.joao.sistemafarmacia.controller.InsumoController;
 import com.joao.sistemafarmacia.model.Compra;
 
+/**
+ *
+ * @author Joao
+ */
 public class ConfirmarRecebimento implements AuditoriaStrategy<Compra> {
 
     @Override

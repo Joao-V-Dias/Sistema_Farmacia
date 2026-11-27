@@ -8,6 +8,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ *
+ * @author Joao
+ */
 public class SolicitacaoController implements Controller, Subject {
 
     private final SolicitacaoDAO solicitacaoDAO;

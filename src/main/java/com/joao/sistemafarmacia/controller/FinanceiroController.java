@@ -6,6 +6,10 @@ import com.joao.sistemafarmacia.model.Solicitacao;
 import com.joao.sistemafarmacia.patterns.ControllerFactory;
 import java.util.List;
 
+/**
+ *
+ * @author Joao
+ */
 public class FinanceiroController implements Controller {
 
     private final FinanceiroDAO financeiroDAO;

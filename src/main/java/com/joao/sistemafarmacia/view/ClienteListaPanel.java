@@ -7,6 +7,10 @@ import com.joao.sistemafarmacia.patterns.Observer;
 import java.util.List;
 import javax.swing.JTable;
 
+/**
+ *
+ * @author Joao
+ */
 public class ClienteListaPanel extends ListaPanel<Cliente> implements Observer {
 
     private final ClienteController clienteController;

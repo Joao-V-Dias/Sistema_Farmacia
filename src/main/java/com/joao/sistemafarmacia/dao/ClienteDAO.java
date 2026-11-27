@@ -7,6 +7,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 
+/**
+ *
+ * @author Joao
+ */
 public class ClienteDAO extends DAO<Cliente> {
 
     private static final String CREATE = "INSERT INTO cliente (nome, telefone, rua, numero, cpf, data_nascimento) VALUES (?, ?, ?, ?, ?, ?)";

@@ -8,6 +8,10 @@ import java.sql.SQLException;
 import java.util.List;
 import javax.mail.internet.AddressException;
 
+/**
+ *
+ * @author Joao
+ */
 public class UsuarioDAO extends DAO<Usuario> {
 
     private static final String CREATE = "INSERT INTO usuario (email, nome, senha, telefone, cpf, data_nascimento, cargo) VALUES (?, ?, ?, ?, ?, ?, ?)";

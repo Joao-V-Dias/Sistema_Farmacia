@@ -2,6 +2,10 @@ package com.joao.sistemafarmacia.model;
 
 import java.time.LocalDate;
 
+/**
+ *
+ * @author Joao
+ */
 public abstract class Pessoa implements Entidade {
     private Long id;
     private String nome;

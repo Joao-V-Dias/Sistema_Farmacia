@@ -10,6 +10,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ *
+ * @author Joao
+ */
 public class PedidoController implements Controller, Subject {
 
     private final PedidoDAO pedidoDAO;

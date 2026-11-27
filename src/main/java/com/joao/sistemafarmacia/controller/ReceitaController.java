@@ -6,6 +6,10 @@ import com.joao.sistemafarmacia.model.Receita;
 import com.joao.sistemafarmacia.patterns.ControllerFactory;
 import java.util.List;
 
+/**
+ *
+ * @author Joao
+ */
 public class ReceitaController implements Controller {
 
     private final ReceitaDAO receitaDAO;

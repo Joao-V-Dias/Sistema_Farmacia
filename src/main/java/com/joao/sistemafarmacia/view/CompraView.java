@@ -5,6 +5,10 @@ import com.joao.sistemafarmacia.model.Solicitacao;
 import com.joao.sistemafarmacia.controller.CompraController;
 import com.joao.sistemafarmacia.patterns.ControllerFactory;
 
+/**
+ *
+ * @author Joao
+ */
 public class CompraView extends Janela {
 
     private final CompraController compraController;

@@ -10,6 +10,10 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 
+/**
+ *
+ * @author Joao
+ */
 public class EstoqueMinimoPanel extends ListaPanel<Insumo> implements Observer {
 
     private final InsumoController insumoController;

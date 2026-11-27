@@ -15,6 +15,10 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
 
+/**
+ *
+ * @author Joao
+ */
 public class PedidoView extends Janela {
 
     private final PedidoController pedidoController;

@@ -10,6 +10,10 @@ import com.joao.sistemafarmacia.patterns.Observer;
 import java.util.List;
 import javax.swing.JTable;
 
+/**
+ *
+ * @author Joao
+ */
 public class AuditoriaRecebimentoPanel extends ListaPanel<Compra> implements Observer {
 
     private final AuditoriaController auditoriaController;

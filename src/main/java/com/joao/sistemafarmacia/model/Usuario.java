@@ -5,6 +5,10 @@ import java.time.LocalDate;
 import javax.mail.internet.AddressException;
 import javax.mail.internet.InternetAddress;
 
+/**
+ *
+ * @author Joao
+ */
 public final class Usuario extends Pessoa {
 
     private String email;

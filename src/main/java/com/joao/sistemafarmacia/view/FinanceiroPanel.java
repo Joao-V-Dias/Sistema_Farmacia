@@ -10,6 +10,10 @@ import java.util.List;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
+/**
+ *
+ * @author Joao
+ */
 public class FinanceiroPanel extends ListaPanel<Solicitacao> implements Observer {
 
     private final FinanceiroController financeiroController;

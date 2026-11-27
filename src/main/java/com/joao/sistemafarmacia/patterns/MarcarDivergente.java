@@ -2,6 +2,10 @@ package com.joao.sistemafarmacia.patterns;
 
 import com.joao.sistemafarmacia.model.Compra;
 
+/**
+ *
+ * @author Joao
+ */
 public class MarcarDivergente implements AuditoriaStrategy<Compra> {
 
     @Override

@@ -2,6 +2,10 @@ package com.joao.sistemafarmacia.patterns;
 
 import com.joao.sistemafarmacia.model.Pedido;
 
+/**
+ *
+ * @author Joao
+ */
 public class LiberarEntrega implements AuditoriaStrategy<Pedido> {
 
     @Override

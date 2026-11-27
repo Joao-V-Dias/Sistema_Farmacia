@@ -7,6 +7,10 @@ import java.security.NoSuchAlgorithmException;
 import javax.mail.internet.AddressException;
 import javax.swing.JOptionPane;
 
+/**
+ *
+ * @author Joao
+ */
 public class UsuarioView extends Janela {
 
     private final UsuarioController usuarioController;
@@ -185,6 +189,7 @@ public class UsuarioView extends Janela {
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
@@ -203,7 +208,7 @@ public class UsuarioView extends Janela {
             if (txtSenha.getText().isEmpty()) {
                 usuario = new Usuario(Long.valueOf(txtId.getText()), txtNome.getText(), txtCPF.getText(), txtTelefone.getText(),
                         lerData(txtDataNascimento.getText(), "Data de nascimento"), txtEmail.getText(), txtCargo.getText());
-            } else { 
+            } else {
                 usuario = mapearUsuario();
                 usuario.setId(Long.valueOf(txtId.getText()));
             }

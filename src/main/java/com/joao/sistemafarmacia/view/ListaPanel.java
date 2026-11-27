@@ -6,6 +6,10 @@ import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
+/**
+ *
+ * @author Joao
+ */
 public abstract class ListaPanel<T> extends javax.swing.JPanel {
 
     protected List<T> itens;

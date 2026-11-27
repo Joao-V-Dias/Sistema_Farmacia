@@ -2,6 +2,7 @@ com\joao\sistemafarmacia\view\ClienteListaPanel$1.class
 com\joao\sistemafarmacia\patterns\MarcarDivergente.class
 com\joao\sistemafarmacia\util\Hash.class
 com\joao\sistemafarmacia\view\InsumoView.class
+com\joao\sistemafarmacia\patterns\BalancaLegada.class
 com\joao\sistemafarmacia\view\AuditoriaManipulacaoPanel$1.class
 com\joao\sistemafarmacia\view\UsuarioListaPanel.class
 com\joao\sistemafarmacia\controller\ManipulacaoController.class
@@ -45,6 +46,7 @@ com\joao\sistemafarmacia\controller\UsuarioController.class
 com\joao\sistemafarmacia\patterns\ReprovarManipulacao.class
 com\joao\sistemafarmacia\controller\ClienteController.class
 com\joao\sistemafarmacia\dao\SolicitacaoDAO.class
+com\joao\sistemafarmacia\patterns\Balanca.class
 com\joao\sistemafarmacia\dao\PedidoDAO.class
 com\joao\sistemafarmacia\view\PedidoListaPanel$1.class
 com\joao\sistemafarmacia\controller\FinanceiroController.class
@@ -61,6 +63,7 @@ com\joao\sistemafarmacia\controller\CompraController.class
 com\joao\sistemafarmacia\patterns\Observer.class
 com\joao\sistemafarmacia\controller\SolicitacaoController.class
 com\joao\sistemafarmacia\model\Compra.class
+com\joao\sistemafarmacia\patterns\BalancaAdapter.class
 com\joao\sistemafarmacia\model\Usuario.class
 com\joao\sistemafarmacia\view\AuditoriaManipulacaoPanel.class
 com\joao\sistemafarmacia\dao\CompraDAO.class

@@ -7,6 +7,10 @@ import com.joao.sistemafarmacia.patterns.Subject;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ *
+ * @author Joao
+ */
 public class ClienteController implements Controller, Subject {
 
     private final ClienteDAO clienteDAO;

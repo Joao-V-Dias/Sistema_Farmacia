@@ -4,19 +4,28 @@ import com.joao.sistemafarmacia.model.ItensReceita;
 import com.joao.sistemafarmacia.model.Pedido;
 import com.joao.sistemafarmacia.model.Receita;
 import com.joao.sistemafarmacia.patterns.AuditoriaStrategy;
+import com.joao.sistemafarmacia.patterns.Balanca;
+import com.joao.sistemafarmacia.patterns.BalancaAdapter;
+import com.joao.sistemafarmacia.patterns.BalancaLegada;
 import com.joao.sistemafarmacia.patterns.ControllerFactory;
 import java.util.List;
 
+/**
+ *
+ * @author Joao
+ */
 public class ManipulacaoController implements Controller {
 
     private final PedidoController pedidoController;
     private final ReceitaController receitaController;
     private final InsumoController insumoController;
+    private final Balanca balanca;
 
     public ManipulacaoController() {
         this.pedidoController = (PedidoController) ControllerFactory.criar("pedido");
         this.receitaController = (ReceitaController) ControllerFactory.criar("receita");
         this.insumoController = (InsumoController) ControllerFactory.criar("insumo");
+        this.balanca = new BalancaAdapter(new BalancaLegada());
     }
 
     public List<Pedido> buscarPedidos() {
@@ -40,7 +49,8 @@ public class ManipulacaoController implements Controller {
 
         for (Receita receita : receitas) {
             for (ItensReceita item : receita.getInsumos()) {
-                insumoController.darBaixa(item.getInsumo().getId(), item.getQuantidade());
+                double quantidadePesada = balanca.pesar(item.getQuantidade());
+                insumoController.darBaixa(item.getInsumo().getId(), quantidadePesada);
             }
         }
         pedido.setStatus("MANIPULADO");

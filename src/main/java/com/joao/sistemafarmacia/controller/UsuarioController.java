@@ -9,6 +9,10 @@ import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ *
+ * @author Joao
+ */
 public class UsuarioController implements Controller, Subject {
 
     private final UsuarioDAO usuarioDAO;

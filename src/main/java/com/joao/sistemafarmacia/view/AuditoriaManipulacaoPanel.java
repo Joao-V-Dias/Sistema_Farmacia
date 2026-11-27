@@ -13,6 +13,10 @@ import java.util.List;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
+/**
+ *
+ * @author Joao
+ */
 public class AuditoriaManipulacaoPanel extends ListaPanel<Pedido> implements Observer {
 
     private final AuditoriaController auditoriaController;

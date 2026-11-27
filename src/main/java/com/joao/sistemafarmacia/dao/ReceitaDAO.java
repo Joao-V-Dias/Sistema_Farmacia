@@ -8,6 +8,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 
+/**
+ *
+ * @author Joao
+ */
 public class ReceitaDAO extends DAO<Receita> {
 
     private static final String CREATE = "INSERT INTO receita (codigo, nome_medico, data_emissao, data_entrada, pedido_id) VALUES (?, ?, ?, ?, ?)";

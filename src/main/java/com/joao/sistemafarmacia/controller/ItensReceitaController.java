@@ -4,6 +4,10 @@ import com.joao.sistemafarmacia.dao.ItensReceitaDAO;
 import com.joao.sistemafarmacia.model.ItensReceita;
 import java.util.List;
 
+/**
+ *
+ * @author Joao
+ */
 public class ItensReceitaController implements Controller {
 
     private final ItensReceitaDAO itensReceitaDAO;

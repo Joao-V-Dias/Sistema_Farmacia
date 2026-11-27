@@ -7,6 +7,10 @@ import com.joao.sistemafarmacia.patterns.AuditoriaStrategy;
 import com.joao.sistemafarmacia.patterns.ControllerFactory;
 import java.util.List;
 
+/**
+ *
+ * @author Joao
+ */
 public class AuditoriaController implements Controller {
 
     private final CompraController compraController;

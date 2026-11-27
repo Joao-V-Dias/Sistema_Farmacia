@@ -9,6 +9,10 @@ import com.joao.sistemafarmacia.patterns.Subject;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ *
+ * @author Joao
+ */
 public class CompraController implements Controller, Subject {
 
     private final CompraDAO compraDAO;

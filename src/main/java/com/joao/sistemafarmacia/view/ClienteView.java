@@ -5,6 +5,10 @@ import com.joao.sistemafarmacia.controller.ClienteController;
 import com.joao.sistemafarmacia.patterns.ControllerFactory;
 import javax.swing.JOptionPane;
 
+/**
+ *
+ * @author Joao
+ */
 public class ClienteView extends Janela {
 
     private final ClienteController clienteController;

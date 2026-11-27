@@ -7,6 +7,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+/**
+ *
+ * @author Joao
+ */
 public class CompraDAO extends DAO<Compra> {
 
     private static final String CREATE = "INSERT INTO compra (solicitacao_id, insumo_id, cnpj_fornecedor, numero_nota_fiscal, quantidade, valor, status) VALUES (?, ?, ?, ?, ?, ?, ?)";

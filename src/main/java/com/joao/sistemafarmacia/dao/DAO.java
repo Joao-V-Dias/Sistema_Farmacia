@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.joao.sistemafarmacia.dao;
 
 import com.joao.sistemafarmacia.model.Entidade;
@@ -21,7 +17,7 @@ import java.util.List;
 public abstract class DAO<T extends Entidade> {
 
     protected final Connection CONN;
-    
+
     private final String CREATE;
     private final String UPDATE;
     private final String DELETE;
@@ -34,7 +30,7 @@ public abstract class DAO<T extends Entidade> {
         this.UPDATE = UPDATE;
         this.DELETE = DELETE;
     }
-    
+
     public T salvar(T entidade) {
         try {
             PreparedStatement stmt = CONN.prepareStatement(CREATE, Statement.RETURN_GENERATED_KEYS);
@@ -51,7 +47,7 @@ public abstract class DAO<T extends Entidade> {
             throw new RuntimeException("Não foi possível salvar os dados", e);
         }
     }
-    
+
     public T editar(T entidade) {
         try {
             PreparedStatement stmt = CONN.prepareStatement(UPDATE);
@@ -64,7 +60,7 @@ public abstract class DAO<T extends Entidade> {
             throw new RuntimeException("Não foi possível editar os dados", e);
         }
     }
-    
+
     public void deletar(Long id) {
         try {
             PreparedStatement stmt = CONN.prepareStatement(DELETE);
@@ -75,7 +71,7 @@ public abstract class DAO<T extends Entidade> {
             throw new RuntimeException("Não foi possível excluir os dados", e);
         }
     }
-    
+
     public List<T> buscarTodos() {
         try {
             PreparedStatement stmt = CONN.prepareStatement(READ);
@@ -85,7 +81,7 @@ public abstract class DAO<T extends Entidade> {
             throw new RuntimeException("Não foi possível buscar os dados", e);
         }
     }
-    
+
     protected List<T> mapearLista(ResultSet rs) throws SQLException {
         List<T> entidade = new ArrayList<>();
         while (rs.next()) {
@@ -93,7 +89,7 @@ public abstract class DAO<T extends Entidade> {
         }
         return entidade;
     }
-    
+
     protected abstract void preencherPrepareStatement(PreparedStatement stmt, T entidade) throws SQLException;
     protected abstract T mapear(ResultSet rs) throws SQLException;
 }

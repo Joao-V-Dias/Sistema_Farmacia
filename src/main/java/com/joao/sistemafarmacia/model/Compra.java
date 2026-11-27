@@ -1,5 +1,9 @@
 package com.joao.sistemafarmacia.model;
 
+/**
+ *
+ * @author Joao
+ */
 public class Compra implements Entidade {
     private Long id;
     private Solicitacao solicitacao;
