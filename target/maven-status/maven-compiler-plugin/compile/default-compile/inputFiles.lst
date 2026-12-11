@@ -1,65 +1,68 @@
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\AuditoriaController.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\ClienteController.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\CompraController.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\Controller.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\FinanceiroController.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\InsumoController.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\ItensReceitaController.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\ManipulacaoController.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\PedidoController.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\ReceitaController.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\SolicitacaoController.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\controller\UsuarioController.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\dao\ClienteDAO.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\dao\CompraDAO.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\dao\DAO.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\dao\FinanceiroDAO.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\dao\InsumoDAO.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\dao\ItensReceitaDAO.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\dao\PedidoDAO.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\dao\ReceitaDAO.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\dao\SolicitacaoDAO.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\dao\UsuarioDAO.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\model\Cliente.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\model\Compra.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\model\Entidade.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\model\Insumo.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\model\ItensReceita.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\model\Pedido.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\model\Pessoa.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\model\Receita.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\model\Solicitacao.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\model\Usuario.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\AuditoriaStrategy.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\Balanca.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\BalancaAdapter.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\BalancaLegada.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\ConfirmarRecebimento.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\ControllerFactory.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\LiberarEntrega.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\MarcarDivergente.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\Observer.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\ReprovarManipulacao.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\patterns\Subject.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\SistemaFarmacia.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\util\Conexao.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\util\Hash.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\AuditoriaManipulacaoPanel.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\AuditoriaRecebimentoPanel.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\ClienteListaPanel.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\ClienteView.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\CompraView.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\EstoqueMinimoPanel.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\FinanceiroPanel.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\Index.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\InsumoListaPanel.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\InsumoView.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\Janela.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\ListaPanel.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\LoginView.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\ManipulacaoPanel.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\PedidoListaPanel.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\PedidoReceitasView.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\PedidoView.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\UsuarioListaPanel.java
-C:\Users\Joao\Documents\NetBeansProjects\SistemaFarmacia\src\main\java\com\joao\sistemafarmacia\view\UsuarioView.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\controller\AuditoriaController.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\controller\ClienteController.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\controller\CompraController.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\controller\Controller.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\controller\FinanceiroController.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\controller\InsumoController.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\controller\ItensReceitaController.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\controller\ManipulacaoController.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\controller\PedidoController.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\controller\ReceitaController.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\controller\SolicitacaoController.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\controller\UsuarioController.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\dao\ClienteDAO.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\dao\CompraDAO.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\dao\DAO.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\dao\FinanceiroDAO.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\dao\InsumoDAO.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\dao\ItensReceitaDAO.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\dao\PedidoDAO.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\dao\ReceitaDAO.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\dao\SolicitacaoDAO.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\dao\UsuarioDAO.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\model\Cliente.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\model\Compra.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\model\Entidade.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\model\Insumo.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\model\ItensReceita.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\model\Pedido.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\model\Pessoa.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\model\Receita.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\model\Solicitacao.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\model\Usuario.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\patterns\AuditoriaStrategy.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\patterns\Balanca.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\patterns\BalancaAdapter.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\patterns\BalancaLegada.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\patterns\ConfirmarRecebimento.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\patterns\ControllerFactory.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\patterns\GrupoMenu.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\patterns\ItemMenu.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\patterns\LiberarEntrega.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\patterns\MarcarDivergente.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\patterns\Observer.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\patterns\OpcaoMenu.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\patterns\ReprovarManipulacao.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\patterns\Subject.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\SistemaFarmacia.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\util\Conexao.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\util\Hash.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\view\AuditoriaManipulacaoPanel.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\view\AuditoriaRecebimentoPanel.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\view\ClienteListaPanel.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\view\ClienteView.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\view\CompraView.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\view\EstoqueMinimoPanel.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\view\FinanceiroPanel.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\view\Index.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\view\InsumoListaPanel.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\view\InsumoView.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\view\Janela.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\view\ListaPanel.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\view\LoginView.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\view\ManipulacaoPanel.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\view\PedidoListaPanel.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\view\PedidoReceitasView.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\view\PedidoView.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\view\UsuarioListaPanel.java
+C:\Users\Joao\Documents\10_Faculdade\2026-2\Programação Orientada a Objetos\Sistema_Farmacia\src\main\java\com\joao\sistemafarmacia\view\UsuarioView.java

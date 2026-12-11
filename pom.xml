@@ -19,7 +19,20 @@
     </dependencies>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.release>26</maven.compiler.release>
+        <maven.compiler.release>25</maven.compiler.release>
         <exec.mainClass>com.joao.sistemafarmacia.SistemaFarmacia</exec.mainClass>
     </properties>
+    <build>
+        <plugins>
+            <!-- Apaga também pastas marcadas como somente leitura no Windows -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-clean-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <force>true</force>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

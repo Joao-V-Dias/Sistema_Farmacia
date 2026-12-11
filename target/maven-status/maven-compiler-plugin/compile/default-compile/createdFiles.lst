@@ -41,6 +41,7 @@ com\joao\sistemafarmacia\view\PedidoListaPanel.class
 com\joao\sistemafarmacia\model\Pessoa.class
 com\joao\sistemafarmacia\controller\ItensReceitaController.class
 com\joao\sistemafarmacia\controller\Controller.class
+com\joao\sistemafarmacia\patterns\OpcaoMenu.class
 com\joao\sistemafarmacia\patterns\LiberarEntrega.class
 com\joao\sistemafarmacia\controller\UsuarioController.class
 com\joao\sistemafarmacia\patterns\ReprovarManipulacao.class
@@ -58,9 +59,11 @@ com\joao\sistemafarmacia\view\InsumoListaPanel$1.class
 com\joao\sistemafarmacia\view\ClienteListaPanel.class
 com\joao\sistemafarmacia\dao\ItensReceitaDAO.class
 com\joao\sistemafarmacia\patterns\ConfirmarRecebimento.class
+com\joao\sistemafarmacia\patterns\GrupoMenu.class
 com\joao\sistemafarmacia\patterns\ControllerFactory.class
 com\joao\sistemafarmacia\controller\CompraController.class
 com\joao\sistemafarmacia\patterns\Observer.class
+com\joao\sistemafarmacia\patterns\ItemMenu.class
 com\joao\sistemafarmacia\controller\SolicitacaoController.class
 com\joao\sistemafarmacia\model\Compra.class
 com\joao\sistemafarmacia\patterns\BalancaAdapter.class

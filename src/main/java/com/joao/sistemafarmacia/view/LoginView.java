@@ -46,9 +46,9 @@ public class LoginView extends Janela {
         btnLogin.addActionListener(this::btnLoginActionPerformed);
 
         txtmail.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtmail.setText("adm@gmail.com");
+        txtmail.setText("admin@farmacia.com");
         txtmail.setToolTipText("");
-        txtmail.setCursor(new java.awt.Cursor(java.awt.Cursor.TEXT_CURSOR));
+        txtmail.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         txtmail.setName(""); // NOI18N
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
